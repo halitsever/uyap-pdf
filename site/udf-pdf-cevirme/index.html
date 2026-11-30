@@ -118,6 +118,30 @@
               },
               {
                 "@type": "Question",
+                "name": "Birden fazla UDF dosyasını aynı anda çevirebilir miyim?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Hayır, araç dosyaları tek tek çevirir. Bir PDF'yi indirdikten sonra Başka dosya aç düğmesiyle sıradaki UDF dosyasına geçebilirsiniz."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "UDF dosyası açılmıyor ya da hata veriyor, ne yapmalıyım?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Seçilen dosya bir UDF belgesi değilse araç bunu söyler, dosya bozuksa \"Belge açılamadı\" uyarısı çıkar. Önce dosyanın tam indiğini ve uzantısının .udf olduğunu kontrol edin. UYAP'ta evrakı açarken sorun yaşıyorsanız UYAP'ta evrak açılmıyor yazısına bakın."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Mac'te UDF dosyası PDF'ye çevrilir mi?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Evet. Bu sayfa güncel bir tarayıcısı olan her bilgisayarda çalışır, Mac için ayrı bir şey kurmanız gerekmez. UYAP Doküman Editörü'nü Mac'e kurmak isterseniz UYAP Editör Mac yazısında hangi sürümü seçeceğiniz anlatılıyor."
+                }
+              },
+              {
+                "@type": "Question",
                 "name": "Araç ücretsiz mi, telefonda çalışır mı?",
                 "acceptedAnswer": {
                   "@type": "Answer",
@@ -173,6 +197,7 @@
         <nav>
           <a class="active" href="#panel" aria-current="page">UDF'yi PDF'ye çevir<span class="chev">›</span></a>
           <a href="#adimlar">İşlem adımları<span class="chev">›</span></a>
+          <a href="#neden-pdf">UDF neden PDF'ye çevrilir?<span class="chev">›</span></a>
           <a href="#aktarilanlar">PDF'ye neler aktarılır?<span class="chev">›</span></a>
           <a href="#sinirlar">Sınırlamalar<span class="chev">›</span></a>
           <a href="#sss">Sık sorulan sorular<span class="chev">›</span></a>
@@ -193,8 +218,9 @@
           </div>
           <div class="panel-body">
             <p class="lead">
-              UDF dosyanızı aşağıya bırakın. Araç belgeyi okur, sayfaları burada gösterir ve metni seçilebilir bir
-              PDF dosyası hazırlar. Ücretsizdir, üyelik veya program kurulumu istemez.
+              UDF dosyasını PDF'ye çevirmek için UYAP belgenizi aşağıya bırakın. Bu UDF to PDF aracı belgeyi okur,
+              sayfaları burada gösterir ve metni seçilebilir bir PDF dosyası hazırlar. Ücretsizdir, üyelik veya program
+              kurulumu istemez.
             </p>
             <div class="notice">
               <span class="notice-dot" aria-hidden="true">i</span>
@@ -252,6 +278,34 @@
                 <p>PDF'yi kaydedin. Her PDF okuyucuda açılır, yazdırılır, e-postayla gönderilir.</p>
               </span>
             </div>
+          </div>
+        </section>
+
+        <section id="neden-pdf" class="panel">
+          <div class="panel-head"><h2>UDF dosyası nedir, neden PDF'ye çevrilir?</h2></div>
+          <div class="panel-body">
+            <p>
+              UDF (UYAP Doküman Formatı), UYAP'ın belge formatıdır. Dilekçeler çoğunlukla bu formatta yüklenir, UYAP'tan
+              indirilen evrakların çoğu da UDF olarak gelir. Word ve PDF okuyucular bu dosyayı tanımaz, karşı tarafta UYAP
+              Doküman Editörü yoksa belge açılmaz. PDF ise her bilgisayarda ve telefonda açılır, yazdırılır, e-postaya
+              eklenir. Biçimin ayrıntıları
+              <a href="/uyap-pdf/udf-dosyasi-nedir-nasil-acilir/">UDF dosyası nedir, nasıl açılır?</a> rehberinde.
+            </p>
+            <p>UDF'yi PDF'ye çevirmenin iki yolu var:</p>
+            <ul>
+              <li>
+                <strong>Bu sayfa:</strong> program kurmadan, tarayıcıda. Dosya cihazınızdan çıkmaz, PDF birkaç saniyede
+                hazır olur.
+              </li>
+              <li>
+                <strong>UYAP Doküman Editörü:</strong> belgeyi editörde açıp <strong>PDF Olarak Kaydet</strong> komutunu
+                kullanın. Editör kurulu bir bilgisayar gerekir, karşılığında çıktı editördeki görünümle birebir aynıdır.
+              </li>
+            </ul>
+            <p>
+              Belgeyi yalnızca okumak istiyorsanız <a href="/uyap-pdf/udf-goruntuleyici/">UDF görüntüleyici</a> yeterli.
+              Üzerinde değişiklik yapacaksanız <a href="/uyap-pdf/udf-word-cevirme/">UDF'yi Word'e çevirin</a>.
+            </p>
           </div>
         </section>
 
@@ -339,6 +393,29 @@
               Çok yakındır ama birebir aynı olmayabilir. Yazı tipleri ölçüleri aynı olan açık lisanslı karşılıklarıyla
               değiştirilir, bu yüzden satır ve sayfa sonları yer yer kayabilir. Birebir çıktı gerekiyorsa editörün PDF
               Olarak Kaydet komutunu kullanın.
+            </div>
+          </details>
+          <details>
+            <summary><h3>Birden fazla UDF dosyasını aynı anda çevirebilir miyim?</h3><span class="chev" aria-hidden="true">+</span></summary>
+            <div class="answer">
+              Hayır, araç dosyaları tek tek çevirir. Bir PDF'yi indirdikten sonra Başka dosya aç düğmesiyle sıradaki UDF
+              dosyasına geçebilirsiniz.
+            </div>
+          </details>
+          <details>
+            <summary><h3>UDF dosyası açılmıyor ya da hata veriyor, ne yapmalıyım?</h3><span class="chev" aria-hidden="true">+</span></summary>
+            <div class="answer">
+              Seçilen dosya bir UDF belgesi değilse araç bunu söyler, dosya bozuksa "Belge açılamadı" uyarısı çıkar. Önce
+              dosyanın tam indiğini ve uzantısının .udf olduğunu kontrol edin. UYAP'ta evrakı açarken sorun yaşıyorsanız
+              <a href="/uyap-pdf/blog/uyap-evrak-acilmiyor/">UYAP'ta evrak açılmıyor</a> yazısına bakın.
+            </div>
+          </details>
+          <details>
+            <summary><h3>Mac'te UDF dosyası PDF'ye çevrilir mi?</h3><span class="chev" aria-hidden="true">+</span></summary>
+            <div class="answer">
+              Evet. Bu sayfa güncel bir tarayıcısı olan her bilgisayarda çalışır, Mac için ayrı bir şey kurmanız gerekmez.
+              UYAP Doküman Editörü'nü Mac'e kurmak isterseniz
+              <a href="/uyap-pdf/blog/uyap-editor-mac/">UYAP Editör Mac</a> yazısında hangi sürümü seçeceğiniz anlatılıyor.
             </div>
           </details>
           <details>
