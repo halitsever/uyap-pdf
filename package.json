@@ -20,7 +20,7 @@
   },
   "homepage": "https://projects.halit.org/uyap-pdf/",
   "bugs": "https://github.com/halitsever/uyap-pdf/issues",
-  "author": "Halit Sever",
+  "author": "Halit Sever (https://www.halit.org)",
   "engines": {
     "node": ">=22"
   },
