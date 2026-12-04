@@ -38,6 +38,7 @@ export default defineConfig({
         main: resolve(import.meta.dirname, "index.html"),
         en: resolve(import.meta.dirname, "en/index.html"),
         udfGuide: resolve(import.meta.dirname, "udf-dosyasi-nedir-nasil-acilir/index.html"),
+        udfHub: resolve(import.meta.dirname, "udf-donusturucu/index.html"),
         wordToUdf: resolve(import.meta.dirname, "word-udf-cevirme/index.html"),
         wordToUdfEn: resolve(import.meta.dirname, "en/word-to-udf/index.html"),
         udfToWord: resolve(import.meta.dirname, "udf-word-cevirme/index.html"),
