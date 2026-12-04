@@ -1020,3 +1020,34 @@ kbd {
   background: var(--fill);
   font-size: 0.9em;
 }
+
+/* ---- Tool table (UDF dönüştürücü) ---- */
+
+.tool-table-wrap {
+  overflow-x: auto;
+}
+
+.tool-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--border);
+  font-size: 15px;
+}
+
+.tool-table th,
+.tool-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--divider);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tool-table th {
+  background: var(--fill);
+  color: var(--ink-2);
+  font-weight: 700;
+}
+
+.tool-table tr:last-child td {
+  border-bottom: 0;
+}
