@@ -19,6 +19,7 @@ Convert PDF to UYAP UDF files in the browser or with Node.js: a free online PDF 
 - **Web app** - `site/` is a static, browser-only PDF → UDF converter in Turkish and English. GitHub Pages serves it through `.github/workflows/deploy.yml`, and the conversion runs entirely in the browser.
 - **Node library** - converts PDF documents into UYAP UDF files. It rasterizes each page to a 200 DPI PNG and embeds it as a full-page image, so the output looks exactly like the source. Text-based converters tend to break line spacing, table widths and headers/footers; that cannot happen here.
 - **No system dependencies** - PDFium compiled to WebAssembly renders the pages, so a plain `npm install` is enough on macOS, Windows and Linux. For Word documents, export to PDF first (File → Save As → PDF), then convert.
+- **Turkish guide** - [UDF dosyası nasıl açılır, PDF'ye ve Word'e nasıl çevrilir?](https://www.halit.org/posts/udf-dosyasi-nasil-acilir-pdf-word-cevirme) compares the ways to open and convert UDF files and what each one keeps.
 
 <p align="center" >
 <img src="https://halitsever-api.vercel.app/api/installation"/>
