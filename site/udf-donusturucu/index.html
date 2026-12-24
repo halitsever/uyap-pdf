@@ -4,31 +4,42 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0b2c47" />
-    <title>UDF Dönüştürücü: PDF, Word ve UDF Çevirme Araçları (Ücretsiz)</title>
+    <title>UDF Dönüştürücü: PDF, Word ve JPG Dosyalarını Online Çevirin</title>
     <meta
       name="description"
-      content="UDF dönüştürücü: PDF ve Word'ü UDF'ye, UDF'yi PDF ve Word'e çeviren ücretsiz araçlar. Hangi dosyaya hangisi gerekir, dosyalar tarayıcıda kalır."
+      content="Ücretsiz online UDF dönüştürücü: PDF, Word ve JPG'yi UDF'ye, UDF'yi PDF ya da Word'e çevirin. Üyelik ve kurulum yok, dosyalar cihazınızda kalır."
     />
     <link rel="canonical" href="https://projects.halit.org/uyap-pdf/udf-donusturucu/" />
     <link rel="icon" type="image/svg+xml" href="/uyap-pdf/favicon.svg" />
     <link rel="apple-touch-icon" href="/uyap-pdf/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="UDF Çevirici" />
-    <meta property="og:title" content="UDF Dönüştürücü: PDF, Word ve UDF Çevirme Araçları (Ücretsiz)" />
-    <meta property="og:description" content="PDF, Word ve UDF arasında çeviren ücretsiz araçlar ve hangi dosya için hangisinin gerektiği. Dosyalar tarayıcıda kalır." />
+    <meta property="og:title" content="UDF Dönüştürücü: PDF, Word ve JPG Dosyalarını Online Çevirin" />
+    <meta property="og:description" content="PDF, Word ve JPG'yi UDF'ye, UDF'yi PDF ya da Word'e çevirin. Dosyalar cihazınızda kalır." />
     <meta property="og:url" content="https://projects.halit.org/uyap-pdf/udf-donusturucu/" />
     <meta property="og:image" content="https://projects.halit.org/uyap-pdf/og-tr.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="tr_TR" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="UDF Dönüştürücü: PDF, Word ve UDF Çevirme Araçları (Ücretsiz)" />
-    <meta name="twitter:description" content="PDF, Word ve UDF arasında çeviren ücretsiz araçlar ve hangi dosya için hangisinin gerektiği. Dosyalar tarayıcıda kalır." />
+    <meta name="twitter:title" content="UDF Dönüştürücü: PDF, Word ve JPG Dosyalarını Online Çevirin" />
+    <meta name="twitter:description" content="PDF, Word ve JPG'yi UDF'ye, UDF'yi PDF ya da Word'e çevirin. Dosyalar cihazınızda kalır." />
     <meta name="twitter:image" content="https://projects.halit.org/uyap-pdf/og-tr.png" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "UDF Dönüştürücü",
+      "url": "https://projects.halit.org/uyap-pdf/udf-donusturucu/",
+      "inLanguage": "tr",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" }
+    },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -55,7 +66,7 @@
           "name": "Hangi UDF dönüştürücüyü kullanmalıyım?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Elinizdeki dosyaya ve sonucu düzenleyip düzenlemeyeceğinize bakın. PDF'den UDF için PDF UDF çevirme, Word'den UDF için Word UDF çevirme, UDF'den PDF ve Word için de UDF PDF çevirme ve UDF Word çevirme araçları var. Dosyayı yalnızca okuyacaksanız UDF görüntüleyici yeterli."
+            "text": "Tek seferlik bir çevirme için bu sayfadaki dönüştürücü yeterli, dosyanın türünü kendisi tanır. Birleştirme ve önizleme için ayrı sayfalar var: PDF'den UDF için PDF UDF çevirme, Word'den UDF için Word UDF çevirme, UDF'den PDF ve Word için de UDF PDF çevirme ve UDF Word çevirme araçları var. Dosyayı yalnızca okuyacaksanız UDF görüntüleyici yeterli."
           }
         },
         {
@@ -79,7 +90,7 @@
           "name": "PDF'den çevrilen UDF'deki metin düzenlenebilir mi?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Evet, PDF UDF çevirme aracında Düzenlenebilir metin seçeneğini işaretlerseniz. Taranmış PDF'lerde yazı bulunmadığı için bu seçenek çalışmaz. Belgenin Word hâli elinizdeyse Word UDF çevirme aracı biçimi daha iyi korur."
+                  "text": "Evet, dosyanın yanındaki listeden düzenlenebilir metin seçeneğini seçerseniz. Taranmış PDF'lerde yazı bulunmadığı için bu seçenek çalışmaz. Belgenin Word hâli elinizdeyse Word UDF çevirme aracı biçimi daha iyi korur."
           }
         },
         {
@@ -154,25 +165,55 @@
       </aside>
 
       <main class="content">
-        <section class="panel">
-          <div class="panel-head"><h1>UDF dönüştürücü: PDF, Word ve UDF arasında çevirme</h1></div>
+        <section id="panel" class="panel">
+          <div class="panel-head">
+            <h1>UDF dönüştürücü</h1>
+            <span class="step-label" id="step-label">Adım 1 / 3</span>
+          </div>
           <div class="panel-body">
-            <p>
-              UYAP'a evrak yüklerken ya da UYAP'tan gelen bir dosyayı açarken genellikle tek bir dönüşüm lazım olur:
-              PDF'yi UDF'ye, Word belgesini UDF'ye ya da gelen UDF'yi PDF veya Word'e. Bu sitede her yön için ayrı
-              bir araç var. Hepsi ücretsiz, üyelik istemez ve dosyanızı tarayıcıda çevirir. Aşağıdaki tablo hangi
-              dosya için hangisini açmanız gerektiğini gösteriyor.
-            </p>
+            <p class="lead">PDF, Word, JPG ya da UDF dosyanızı bırakın, neye çevrileceğini listeden seçin. Farklı türde dosyaları aynı anda ekleyebilirsiniz.</p>
+            <div class="notice">
+              <span class="notice-dot" aria-hidden="true">i</span>
+              <span>Dönüşüm cihazınızda yapılır. Dosyalarınız sunucuya gönderilmez.</span>
+            </div>
+
+            <div id="panel-state" aria-live="polite">
+              <div class="form-row">
+                <span class="form-label">Dosya türü</span>
+                <span class="form-value">PDF, Word (.docx), UDF, JPG ya da PNG</span>
+              </div>
+              <div class="form-row">
+                <span class="form-label">Dosyalar <span class="req" aria-hidden="true">*</span></span>
+                <label class="dropzone" id="dropzone">
+                  <span class="pdf-icon" aria-hidden="true">
+                    <i></i><i></i><i></i>
+                    <span class="tag">UDF</span>
+                  </span>
+                  <span class="dropzone-title">Dosyalarınızı buraya bırakın</span>
+                  <span class="dropzone-hint">veya tıklayıp cihazınızdan seçin</span>
+                  <input type="file" id="file-input" accept=".pdf,.docx,.udf,image/*" multiple aria-required="true" hidden />
+                </label>
+              </div>
+            </div>
+            <noscript>
+              <p style="margin: 16px 0 0; color: #6b2b33">
+                Bu araç tarayıcınızda çalışır ve JavaScript gerektirir. Lütfen JavaScript'i etkinleştirin.
+              </p>
+            </noscript>
           </div>
         </section>
 
         <section id="hangisi" class="panel">
-          <div class="panel-head"><h2>Hangi araç gerekli?</h2></div>
+          <div class="panel-head"><h2>Hangi dosya neye çevrilir?</h2></div>
           <div class="panel-body">
+            <p>
+              Yukarıdaki dönüştürücü tablodaki bütün yönleri tek yerde yapar. PDF birleştirmek, sonucu önizlemek ya da
+              birkaç fotoğrafı tek UDF'de toplamak isterseniz o işin kendi sayfasını açın.
+            </p>
             <div class="tool-table-wrap">
               <table class="tool-table">
                 <thead>
-                  <tr><th>Elinizdeki dosya</th><th>İstediğiniz</th><th>Araç</th></tr>
+                  <tr><th>Elinizdeki dosya</th><th>İstediğiniz</th><th>Ayrı sayfası</th></tr>
                 </thead>
                 <tbody>
                   <tr><td>PDF</td><td>UYAP'a yüklenecek UDF</td><td><a href="/uyap-pdf/">PDF UDF çevirme</a></td></tr>
@@ -254,7 +295,7 @@
           <div class="panel-head"><h2>Sık sorulan sorular</h2></div>
           <details open>
             <summary><h3>Hangi UDF dönüştürücüyü kullanmalıyım?</h3><span class="chev" aria-hidden="true">+</span></summary>
-            <div class="answer">Elinizdeki dosyaya ve sonucu düzenleyip düzenlemeyeceğinize bakın. PDF'den UDF için <a href="/uyap-pdf/">PDF UDF çevirme</a>, Word'den UDF için <a href="/uyap-pdf/word-udf-cevirme/">Word UDF çevirme</a>, UDF'den PDF ve Word için de <a href="/uyap-pdf/udf-pdf-cevirme/">UDF PDF çevirme</a> ve <a href="/uyap-pdf/udf-word-cevirme/">UDF Word çevirme</a> araçları var. Dosyayı yalnızca okuyacaksanız <a href="/uyap-pdf/udf-goruntuleyici/">UDF görüntüleyici</a> yeterli.</div>
+            <div class="answer">Tek seferlik bir çevirme için bu sayfadaki dönüştürücü yeterli, dosyanın türünü kendisi tanır. Birleştirme ve önizleme için ayrı sayfalar var: PDF'den UDF için <a href="/uyap-pdf/">PDF UDF çevirme</a>, Word'den UDF için <a href="/uyap-pdf/word-udf-cevirme/">Word UDF çevirme</a>, UDF'den PDF ve Word için de <a href="/uyap-pdf/udf-pdf-cevirme/">UDF PDF çevirme</a> ve <a href="/uyap-pdf/udf-word-cevirme/">UDF Word çevirme</a> araçları var. Dosyayı yalnızca okuyacaksanız <a href="/uyap-pdf/udf-goruntuleyici/">UDF görüntüleyici</a> yeterli.</div>
           </details>
           <details>
             <summary><h3>UDF dönüştürücü ücretsiz mi?</h3><span class="chev" aria-hidden="true">+</span></summary>
@@ -266,7 +307,7 @@
           </details>
           <details>
             <summary><h3>PDF'den çevrilen UDF'deki metin düzenlenebilir mi?</h3><span class="chev" aria-hidden="true">+</span></summary>
-            <div class="answer">Evet, <a href="/uyap-pdf/">PDF UDF çevirme</a> aracında Düzenlenebilir metin seçeneğini işaretlerseniz. Taranmış PDF'lerde yazı bulunmadığı için bu seçenek çalışmaz. Belgenin Word hâli elinizdeyse <a href="/uyap-pdf/word-udf-cevirme/">Word UDF çevirme</a> aracı biçimi daha iyi korur.</div>
+            <div class="answer">Evet, dosyanın yanındaki listeden düzenlenebilir metin seçeneğini seçerseniz. Taranmış PDF'lerde yazı bulunmadığı için bu seçenek çalışmaz. Belgenin Word hâli elinizdeyse <a href="/uyap-pdf/word-udf-cevirme/">Word UDF çevirme</a> aracı biçimi daha iyi korur.</div>
           </details>
           <details>
             <summary><h3>Oluşan dosyalar e-imzalı mı?</h3><span class="chev" aria-hidden="true">+</span></summary>
@@ -296,6 +337,6 @@
       </div>
     </footer>
 
-    <script type="module" src="/src/guide.ts"></script>
+    <script type="module" src="/src/hub-page.ts"></script>
   </body>
 </html>

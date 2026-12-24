@@ -1169,3 +1169,38 @@ a.btn-small {
     overflow-wrap: anywhere;
   }
 }
+
+/* UDF dönüştürücü: one target per file */
+.target-select {
+  max-width: 100%;
+  min-height: 36px;
+  padding: 6px 8px;
+  border: 1px solid #b9c4ce;
+  border-radius: 4px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.target-select:focus-visible {
+  outline: 2px solid #0b5cab;
+  outline-offset: 2px;
+}
+
+.result-note {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.9em;
+}
+
+/* Names get a line of their own on phones, next to the select they broke mid-word. */
+@media (max-width: 560px) {
+  .detail-table.targets td {
+    display: block;
+    width: auto;
+  }
+
+  .detail-table.targets td:first-child {
+    border-bottom: 0;
+  }
+}
