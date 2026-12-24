@@ -1,6 +1,6 @@
 # UDF Çevirici (UDF Converter)
 
-> A free, open source web tool that converts PDF and Word files into UDF, the
+> A free, open source web tool that converts PDF, Word and photo files into UDF, the
 > document format used by UYAP, Türkiye's National Judiciary Informatics System,
 > and UDF files back into PDF and Word. The conversion runs entirely in the visitor's browser: no
 > file is uploaded to any server, and the page works offline once loaded.
@@ -58,6 +58,7 @@ rendering uses PDFium via WebAssembly. `convertPdfBufferToUdf` returns
 - [UYAP için Java](https://projects.halit.org/uyap-pdf/blog/uyap-java/): which UYAP tools need Java, the Javaw and Java Security errors, in Turkish
 - [UYAP Vatandaş Portal nedir](https://projects.halit.org/uyap-pdf/blog/uyap-vatandas-portal-nedir/): who can use it, login methods and services, in Turkish
 - [UYAP'ta evrak açılmıyor](https://projects.halit.org/uyap-pdf/blog/uyap-evrak-acilmiyor/): fixing the document viewing error and opening UDF files, in Turkish
+- [JPG UDF Çevirme](https://projects.halit.org/uyap-pdf/blog/jpg-udf-cevirme/): JPG, PNG and phone photos to UDF in the browser, one A4 page per photo, several photos in one file, with FAQ (Turkish)
 - [Word UDF Çevirme](https://projects.halit.org/uyap-pdf/word-udf-cevirme/): Word (.docx) to UDF converter in Turkish, with what the UDF keeps, limitations, other routes and FAQ
 - [Word to UDF Converter](https://projects.halit.org/uyap-pdf/en/word-to-udf/): the same converter in English
 - [UDF Word Çevirme](https://projects.halit.org/uyap-pdf/udf-word-cevirme/): UDF to Word (.docx) converter in Turkish, with what the Word file keeps, limitations and FAQ
