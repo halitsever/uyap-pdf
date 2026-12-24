@@ -7,7 +7,7 @@ const STRINGS = {
   tr: {
     stepLabel: (n: number) => `Adım ${n} / 3`,
     docType: "Belge türü",
-    docTypeValue: "UYAP belgesi (.udf), tek dosya",
+    docTypeValue: "UYAP belgesi (.udf)" + (document.body.dataset.udfMode === "view" ? ", tek dosya" : ", bir ya da daha fazla dosya"),
     docFile: "UDF dosyası",
     dropTitle: "UDF dosyanızı buraya bırakın",
     dropHint: "veya tıklayıp bilgisayarınızdan seçin",
@@ -32,12 +32,19 @@ const STRINGS = {
     notUdf: "Seçilen dosya bir UDF belgesi değil. Lütfen .udf uzantılı bir dosya seçin.",
     failed: "Belge açılamadı. Dosya bozuk olabilir, lütfen tekrar deneyin.",
     pageLabel: (n: number, total: number) => `Sayfa ${n} / ${total}`,
+    batchStatus: (name: string, n: number, total: number) => `${name} çevriliyor (${n} / ${total}).`,
+    batchTitle: (n: number) => `${n} PDF hazır`,
+    batchSub: "Tek tek ya da hepsini birlikte indirebilirsiniz.",
+    batchFailed: "Çevrilemedi. UDF belgesi değil ya da dosya bozuk.",
+    batchSigned: "E-imzalı UDF'ler var. İmza PDF'ye taşınmaz, UYAP işlemleri için asıl UDF dosyalarını saklayın.",
+    downloadAll: "Hepsini indir (ZIP)",
+    downloadOne: "İndir",
     pdfHome: "/uyap-pdf/",
   },
   en: {
     stepLabel: (n: number) => `Step ${n} / 3`,
     docType: "Document type",
-    docTypeValue: "UYAP document (.udf), single file",
+    docTypeValue: "UYAP document (.udf)" + (document.body.dataset.udfMode === "view" ? ", single file" : ", one or more files"),
     docFile: "UDF file",
     dropTitle: "Drop your UDF file here",
     dropHint: "or click to choose from your computer",
@@ -62,6 +69,13 @@ const STRINGS = {
     notUdf: "The selected file is not a UDF document. Please choose a .udf file.",
     failed: "The document could not be opened. The file may be corrupted, please try again.",
     pageLabel: (n: number, total: number) => `Page ${n} / ${total}`,
+    batchStatus: (name: string, n: number, total: number) => `Converting ${name} (${n} / ${total}).`,
+    batchTitle: (n: number) => `${n} PDF files ready`,
+    batchSub: "Download them one by one or all together.",
+    batchFailed: "Could not be converted. It is not a UDF document or the file is corrupted.",
+    batchSigned: "Some of these UDF files are e-signed. The signature is not carried into the PDF, keep the original UDF files for UYAP.",
+    downloadAll: "Download all (ZIP)",
+    downloadOne: "Download",
     pdfHome: "/uyap-pdf/en/",
   },
 };
@@ -75,6 +89,7 @@ const stepLabel = document.getElementById("step-label")!;
 const previewEl = document.getElementById("udf-preview")!;
 
 let activeBlobUrl: string | null = null;
+let batchUrls: string[] = [];
 let activePreview: { destroy(): Promise<void> } | null = null;
 let runId = 0;
 
@@ -84,7 +99,7 @@ function escapeHtml(value: string): string {
 
 function formatSize(bytes: number): string {
   const mb = bytes / (1024 * 1024);
-  return mb < 1 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${mb.toFixed(1)} MB`;
+  return mb < 1 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${mb.toFixed(1)} MB`;
 }
 
 function setStep(n: number): void {
@@ -102,6 +117,8 @@ async function reset(): Promise<void> {
   activePreview = null;
   if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
   activeBlobUrl = null;
+  batchUrls.forEach((url) => URL.revokeObjectURL(url));
+  batchUrls = [];
   previewEl.replaceChildren();
   previewEl.hidden = true;
 }
@@ -120,7 +137,7 @@ function renderIdle(): void {
         <span class="pdf-icon" aria-hidden="true"><i></i><i></i><i></i><span class="tag">UDF</span></span>
         <span class="dropzone-title">${t.dropTitle}</span>
         <span class="dropzone-hint">${t.dropHint}</span>
-        <input type="file" id="file-input" accept=".udf" aria-required="true" hidden />
+        <input type="file" id="file-input" accept=".udf" aria-required="true" ${mode === "convert" ? "multiple" : ""} hidden />
       </label>
     </div>`;
   wireDropzone();
@@ -210,14 +227,68 @@ async function open(file: File | undefined | null): Promise<void> {
   }
 }
 
+/** Several files: a list of downloads instead of a preview. One bad file does not stop the others. */
+async function openAll(files: File[]): Promise<void> {
+  if (mode === "view" || files.length < 2) return open(files[0]);
+  await reset();
+  const run = runId;
+  const [{ convertUdf }, { zipFiles }] = await Promise.all([import("./udf/browser.js"), import("./zip.js")]);
+  const results: { source: string; name: string; pdf: Uint8Array | null; signed: boolean }[] = [];
+  const used = new Set<string>();
+  for (const [i, file] of files.entries()) {
+    renderWorking(file, t.batchStatus(file.name, i + 1, files.length));
+    const base = file.name.replace(/\.udf$/i, "");
+    let name = `${base}.pdf`;
+    for (let n = 2; used.has(name.toLowerCase()); n++) name = `${base} (${n}).pdf`;
+    try {
+      const { doc, pdf } = await convertUdf(await file.arrayBuffer());
+      used.add(name.toLowerCase());
+      results.push({ source: file.name, name, pdf, signed: doc.signed });
+    } catch (e) {
+      console.error("[udf]", file.name, e);
+      results.push({ source: file.name, name, pdf: null, signed: false });
+    }
+    if (run !== runId) return;
+  }
+  const ready = results.flatMap((r) => (r.pdf ? [{ name: r.name, data: r.pdf }] : []));
+  if (!ready.length) {
+    renderError(t.notUdf);
+    return;
+  }
+  const zipUrl = URL.createObjectURL(await zipFiles(ready));
+  batchUrls.push(zipUrl);
+  setStep(3);
+  const rows = results
+    .map((r) => {
+      if (!r.pdf) return `<tr><td>${escapeHtml(r.source)}</td><td>${t.batchFailed}</td></tr>`;
+      const url = URL.createObjectURL(new Blob([r.pdf.slice().buffer], { type: "application/pdf" }));
+      batchUrls.push(url);
+      const name = escapeHtml(r.name);
+      return `<tr><td>${escapeHtml(r.source)}</td><td><span class="image-row"><span class="image-name">${name} (${formatSize(r.pdf.byteLength)})</span><a class="btn-small" href="${url}" download="${name}" aria-label="${name}: ${t.downloadOne}">${t.downloadOne}</a></span></td></tr>`;
+    })
+    .join("");
+  panelState.innerHTML = `
+    <div class="notice success">
+      <span class="notice-dot" aria-hidden="true">✓</span>
+      <span><strong>${t.batchTitle(ready.length)}</strong><span class="sub">${t.batchSub}</span></span>
+    </div>
+    ${results.some((r) => r.signed) ? `<div class="notice"><span class="notice-dot" aria-hidden="true">i</span><span>${t.batchSigned}</span></div>` : ""}
+    <table class="detail-table"><tbody>${rows}</tbody></table>
+    <div class="actions">
+      <a class="btn-download" id="download" href="${zipUrl}" download="pdf.zip">${t.downloadAll}</a>
+      <button class="btn-secondary" id="again" type="button">${t.another}</button>
+    </div>`;
+  document.getElementById("again")!.addEventListener("click", renderIdle);
+}
+
 function wireDropzone(): void {
   const zone = document.getElementById("dropzone");
   const input = document.getElementById("file-input") as HTMLInputElement | null;
   if (!zone || !input) return;
   input.addEventListener("change", () => {
-    const file = input.files?.[0];
+    const picked = [...(input.files ?? [])];
     input.value = "";
-    void open(file);
+    void openAll(picked);
   });
   zone.addEventListener("dragover", (e) => {
     e.preventDefault();
@@ -227,7 +298,7 @@ function wireDropzone(): void {
   zone.addEventListener("drop", (e) => {
     e.preventDefault();
     zone.classList.remove("dragover");
-    void open(e.dataTransfer?.files?.[0]);
+    void openAll([...(e.dataTransfer?.files ?? [])]);
   });
 }
 

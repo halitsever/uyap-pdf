@@ -79,7 +79,15 @@
                 "name": "Can I edit the text inside the UDF?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No. Pages are embedded as images, so the output is like a scanned document. The layout is preserved but the text is not editable. It suits documents that are ready to file."
+                  "text": "Yes, if you choose Editable text. The text can then be changed in the UYAP Document Editor, while images and table lines are left out. With Keep the look, pages are added as images and the text cannot be changed."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I convert several PDFs at once?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Select them together and each PDF becomes its own UDF, downloaded as one ZIP. You can also put them in order and merge them into a single UDF file."
                 }
               },
               {
@@ -181,13 +189,13 @@
           <div class="panel-body">
             <div class="notice">
               <span class="notice-dot" aria-hidden="true">i</span>
-              <span>Conversion happens on your device. The PDF you choose is never sent to a server.</span>
+              <span>Conversion happens on your device. The PDFs you choose are never sent to a server.</span>
             </div>
 
             <div id="panel-state" aria-live="polite">
               <div class="form-row">
                 <span class="form-label">Document type <span class="req" aria-hidden="true">*</span></span>
-                <span class="form-value">PDF (.pdf), single file</span>
+                <span class="form-value">PDF (.pdf), one or more files</span>
               </div>
               <div class="form-row">
                 <span class="form-label">Document file <span class="req" aria-hidden="true">*</span></span>
@@ -196,9 +204,9 @@
                     <i></i><i></i><i></i>
                     <span class="tag">PDF</span>
                   </span>
-                  <span class="dropzone-title">Drop your PDF here</span>
+                  <span class="dropzone-title">Drop your PDF files here</span>
                   <span class="dropzone-hint">or click to choose from your computer</span>
-                  <input type="file" id="file-input" accept="application/pdf,.pdf" aria-required="true" hidden />
+                  <input type="file" id="file-input" accept="application/pdf,.pdf" aria-required="true" multiple hidden />
                 </label>
               </div>
             </div>
@@ -223,8 +231,8 @@
             <div class="step">
               <span class="step-num" aria-hidden="true">2</span>
               <span>
-                <strong>Wait for the conversion</strong>
-                <p>Each page is rendered at 200 DPI in your browser and embedded into the UDF document.</p>
+                <strong>Pick the output</strong>
+                <p>Keep the look of the pages or get editable text. Several PDFs can be merged into one UDF.</p>
               </span>
             </div>
             <div class="step">
@@ -246,9 +254,10 @@
               statements and reports through UYAP in this format.
             </p>
             <p>
-              Because UDF files open in the UYAP Document Editor, you cannot file a plain PDF directly. This
-              tool turns your PDF into a UDF document that UYAP accepts: every page is embedded as a
-              high-resolution image, and the document's appearance does not change.
+              Because UDF files open in the UYAP Document Editor, a plain PDF does not open there as a
+              document. This tool offers two results. <strong>Keep the look</strong> places every page as an image, so
+              it looks exactly like the PDF and also works for scans. <strong>Editable text</strong> rebuilds the
+              paragraphs as real text you can change in the editor, without images and table lines.
             </p>
             <p>
               To turn a Word document into a UDF with editable text, use the
@@ -292,10 +301,11 @@
           </details>
           <details>
             <summary><h3>Can I edit the text inside the UDF?</h3><span class="chev" aria-hidden="true">+</span></summary>
-            <div class="answer">
-              No. Pages are embedded as images, so the output is like a scanned document. The layout is
-              preserved but the text is not editable. It suits documents that are ready to file.
-            </div>
+            <div class="answer">Yes, if you choose Editable text. The text can then be changed in the UYAP Document Editor, while images and table lines are left out. With Keep the look, pages are added as images and the text cannot be changed.</div>
+          </details>
+          <details>
+            <summary><h3>Can I convert several PDFs at once?</h3><span class="chev" aria-hidden="true">+</span></summary>
+            <div class="answer">Yes. Select them together and each PDF becomes its own UDF, downloaded as one ZIP. You can also put them in order and merge them into a single UDF file.</div>
           </details>
           <details>
             <summary><h3>Is there a file size limit?</h3><span class="chev" aria-hidden="true">+</span></summary>
