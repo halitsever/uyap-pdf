@@ -7,7 +7,7 @@
     <title>PDF UDF Çevirme (PDF to UDF) | Ücretsiz UDF Dönüştürücü</title>
     <meta
       name="description"
-      content="PDF'yi UDF'ye ücretsiz çevirin: tarayıcıda çalışan PDF to UDF dönüştürücü. Çıktı UYAP Doküman Editörü'nde açılır, dosyanız hiçbir sunucuya yüklenmez."
+      content="PDF'yi UDF'ye ücretsiz çevirin: birden fazla PDF, tek UDF'de birleştirme, düzenlenebilir metin. Program gerekmez, dosyanız sunucuya yüklenmez."
     />
     <link rel="canonical" href="https://projects.halit.org/uyap-pdf/" />
     <link rel="alternate" hreflang="tr" href="https://projects.halit.org/uyap-pdf/" />
@@ -76,10 +76,34 @@
               },
               {
                 "@type": "Question",
+                "name": "PDF dosyası programsız olarak UDF'ye nasıl çevrilir?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "PDF'yi bu sayfaya bırakın, seçeneği belirleyip UDF'ye çevir düğmesine basın, oluşan dosyayı indirin. Bilgisayara program kurmanız gerekmez, dönüşüm tarayıcınızda yapılır."
+                }
+              },
+              {
+                "@type": "Question",
                 "name": "Metni UDF içinde düzenleyebilir miyim?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Hayır. Sayfalar görüntü olarak gömülür, çıktı taranmış belge gibidir. Görünüm korunur ama metin düzenlenemez. Göndermeye hazır belgeler için uygundur."
+                  "text": "Evet, Düzenlenebilir metin seçeneğini işaretlerseniz yazılar UYAP Doküman Editörü'nde değiştirilebilir. Bu seçenekte resimler ve tablo çizgileri aktarılmaz. Görünümü koru seçeneğinde sayfalar görüntü olarak eklenir ve yazı değiştirilemez."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Birden fazla PDF'yi aynı anda çevirebilir miyim?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Evet. PDF'leri birlikte seçin. Her PDF için ayrı bir UDF oluşur ve hepsi tek ZIP olarak iner. İsterseniz sıralarını değiştirip hepsini tek UDF dosyasında birleştirebilirsiniz."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "E-imzalı PDF'yi çevirirsem imza korunur mu?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Hayır. Elektronik imza yalnızca imzalanan dosyaya aittir, UDF'ye geçmez. Oluşan UDF'yi UYAP Doküman Editörü'nde yeniden imzalamanız gerekir."
                 }
               },
               {
@@ -122,10 +146,6 @@
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>
   </head>
   <body>
-    <h1 class="visually-hidden">
-      PDF'yi UDF'ye çevirme: ücretsiz UYAP UDF dönüştürücü
-    </h1>
-
     <div class="topstrip">
       <div class="shell">
         <span>Bağımsız açık kaynak araç. Resmî bir kurum sitesi değildir.</span>
@@ -163,6 +183,8 @@
         <nav>
           <a class="active" href="#panel">PDF'i UDF'ye çevir<span class="chev">›</span></a>
           <a href="#adimlar">İşlem adımları<span class="chev">›</span></a>
+          <a href="#secenekler">Görüntü mü, metin mi?<span class="chev">›</span></a>
+          <a href="#taranmis">Taranmış PDF<span class="chev">›</span></a>
           <a href="#udf">UDF dosyası nedir?<span class="chev">›</span></a>
           <a href="#gizlilik">Gizlilik ve güvenlik<span class="chev">›</span></a>
           <a href="#sss">Sık sorulan sorular<span class="chev">›</span></a>
@@ -180,23 +202,24 @@
       <main class="content">
         <section id="panel" class="panel">
           <div class="panel-head">
-            <h2>PDF UDF Çevirme İşlemi</h2>
+            <h1>PDF UDF Çevirme</h1>
             <span class="step-label" id="step-label">Adım 1 / 3</span>
           </div>
           <div class="panel-body">
             <p class="lead">
-              PDF UDF çevirme için dosyanızı aşağıya bırakın. Araç her sayfayı UYAP Doküman Editörü'nde açılan
-              bir UDF belgesine yerleştirir. Ücretsizdir, üyelik veya kurulum istemez.
+              PDF'yi UDF'ye çevirmek için dosyalarınızı aşağıya bırakın. Sayfaların görünümünü koruyabilir ya da
+              UYAP Doküman Editörü'nde değiştirebileceğiniz bir metin alabilirsiniz. Ücretsizdir, üyelik veya program
+              kurulumu istemez.
             </p>
             <div class="notice">
               <span class="notice-dot" aria-hidden="true">i</span>
-              <span>Dönüşüm cihazınızda yapılır. Seçtiğiniz PDF sunucuya gönderilmez.</span>
+              <span>Dönüşüm cihazınızda yapılır. Seçtiğiniz PDF'ler sunucuya gönderilmez.</span>
             </div>
 
             <div id="panel-state" aria-live="polite">
               <div class="form-row">
                 <span class="form-label">Belge türü <span class="req" aria-hidden="true">*</span></span>
-                <span class="form-value">PDF (.pdf), tek dosya</span>
+                <span class="form-value">PDF (.pdf), bir ya da daha fazla dosya</span>
               </div>
               <div class="form-row">
                 <span class="form-label">Evrak dosyası <span class="req" aria-hidden="true">*</span></span>
@@ -205,9 +228,9 @@
                     <i></i><i></i><i></i>
                     <span class="tag">PDF</span>
                   </span>
-                  <span class="dropzone-title">PDF dosyanızı buraya bırakın</span>
+                  <span class="dropzone-title">PDF dosyalarınızı buraya bırakın</span>
                   <span class="dropzone-hint">veya tıklayıp bilgisayarınızdan seçin</span>
-                  <input type="file" id="file-input" accept="application/pdf,.pdf" aria-required="true" hidden />
+                  <input type="file" id="file-input" accept="application/pdf,.pdf" aria-required="true" multiple hidden />
                 </label>
               </div>
             </div>
@@ -225,24 +248,69 @@
             <div class="step">
               <span class="step-num" aria-hidden="true">1</span>
               <span>
-                <strong>PDF dosyanızı seçin</strong>
-                <p>Dilekçe, tutanak, rapor. Dosyayı evrak alanına sürükleyin veya tıklayıp seçin.</p>
+                <strong>PDF dosyalarını seçin</strong>
+                <p>Dilekçe, tutanak, rapor. Bir ya da birkaç PDF'yi evrak alanına sürükleyin veya tıklayıp seçin.</p>
               </span>
             </div>
             <div class="step">
               <span class="step-num" aria-hidden="true">2</span>
               <span>
-                <strong>Dönüşümü bekleyin</strong>
-                <p>Her sayfa tarayıcınızda 200 DPI çözünürlükte işlenir ve UDF belgesine gömülür.</p>
+                <strong>Seçeneği belirleyin</strong>
+                <p>Görünümü koru ya da Düzenlenebilir metin. Birkaç dosyanız varsa tek UDF'de birleştirebilirsiniz.</p>
               </span>
             </div>
             <div class="step">
               <span class="step-num" aria-hidden="true">3</span>
               <span>
                 <strong>UDF dosyasını indirin</strong>
-                <p>İnen .udf dosyasını UYAP Doküman Editörü'nde açın veya doğrudan UYAP'a yükleyin.</p>
+                <p>Dosyayı UYAP Doküman Editörü'nde açıp kontrol edin, sonra UYAP'a yükleyin. Birkaç UDF tek ZIP olarak iner.</p>
               </span>
             </div>
+          </div>
+        </section>
+
+        <section id="secenekler" class="panel">
+          <div class="panel-head"><h2>Görünümü korumak mı, düzenlenebilir metin mi?</h2></div>
+          <div class="panel-body">
+            <p>
+              PDF UDF çevirme işleminin iki sonucu olabilir. Belgeye bir daha dokunmayacaksanız görünümü koruyun.
+              Üzerinde çalışmaya devam edecekseniz metni alın.
+            </p>
+            <div class="tool-table-wrap">
+              <table class="tool-table">
+                <thead>
+                  <tr><th scope="col"></th><th scope="col">Görünümü koru</th><th scope="col">Düzenlenebilir metin</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Sayfanın görünümü</th><td>PDF ile aynı kalır</td><td>Paragraflar yeniden dizilir, satır ve sayfa sonları kayabilir</td></tr>
+                  <tr><th scope="row">Yazıyı değiştirme</th><td>Olmaz, sayfa bir görüntüdür</td><td>UYAP Doküman Editörü'nde değiştirilir, aranır, kopyalanır</td></tr>
+                  <tr><th scope="row">Resim, kaşe, imza görüntüsü</th><td>Aktarılır</td><td>Aktarılmaz</td></tr>
+                  <tr><th scope="row">Tablo</th><td>Aynen görünür</td><td>Hücrelerin yazısı sekmeyle ayrılmış satırlara dönüşür</td></tr>
+                  <tr><th scope="row">Taranmış PDF</th><td>Çevrilir</td><td>Çevrilmez, içinde yazı yoktur</td></tr>
+                  <tr><th scope="row">Dosya boyutu</th><td>Sayfa sayısıyla büyür</td><td>Küçüktür</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Belgenin Word hâli elinizdeyse PDF'den değil, <a href="/uyap-pdf/word-udf-cevirme/">Word UDF çevirme</a>
+              aracından geçirin. O araç tabloları, resimleri ve listeleri de düzenlenebilir olarak taşır.
+            </p>
+          </div>
+        </section>
+
+        <section id="taranmis" class="panel">
+          <div class="panel-head"><h2>Taranmış PDF UDF'ye nasıl çevrilir?</h2></div>
+          <div class="panel-body">
+            <p>
+              Tarayıcıdan ya da telefon kamerasından çıkan PDF'lerde sayfa bir fotoğraftır, içinde seçilebilen yazı
+              bulunmaz. Bu dosyalarda <strong>Görünümü koru</strong> seçeneğini kullanın. Araç taranmış sayfaları JPEG
+              olarak sıkıştırır, UDF gereksiz büyümez.
+            </p>
+            <p>
+              PDF'nin taranmış olup olmadığını anlamak için bir PDF okuyucuda açıp bir cümleyi seçmeyi deneyin. Yazı
+              seçilmiyorsa dosya taranmıştır. Araç yazı tanıma (OCR) yapmaz. Elinizde PDF değil fotoğraf varsa
+              <a href="/uyap-pdf/blog/jpg-udf-cevirme/">JPG UDF çevirme</a> aracına geçin.
+            </p>
           </div>
         </section>
 
@@ -255,9 +323,8 @@
               UYAP'a bu formatta yükler.
             </p>
             <p>
-              UDF dosyaları UYAP Doküman Editörü ile açıldığı için elinizdeki PDF'i doğrudan yükleyemezsiniz.
-              Bu UDF dönüştürücü PDF'inizi UYAP'ın kabul ettiği bir UDF belgesine çevirir: her sayfa yüksek
-              çözünürlüklü görüntü olarak gömülür, belgenin görünümü değişmez.
+              UDF dosyaları UYAP Doküman Editörü ile açılır. Elinizdeki belge PDF ise bu UDF dönüştürücü onu editörün
+              açtığı bir UDF belgesine çevirir.
             </p>
             <p>
               Word belgesini düzenlenebilir metinle UDF'ye çevirmek için
@@ -313,11 +380,20 @@
             </div>
           </details>
           <details>
+            <summary><h3>PDF dosyası programsız olarak UDF'ye nasıl çevrilir?</h3><span class="chev" aria-hidden="true">+</span></summary>
+            <div class="answer">PDF'yi bu sayfaya bırakın, seçeneği belirleyip UDF'ye çevir düğmesine basın, oluşan dosyayı indirin. Bilgisayara program kurmanız gerekmez, dönüşüm tarayıcınızda yapılır.</div>
+          </details>
+          <details>
             <summary><h3>Metni UDF içinde düzenleyebilir miyim?</h3><span class="chev" aria-hidden="true">+</span></summary>
-            <div class="answer">
-              Hayır. Sayfalar görüntü olarak gömülür, çıktı taranmış belge gibidir. Görünüm korunur ama metin
-              düzenlenemez. Göndermeye hazır belgeler için uygundur.
-            </div>
+            <div class="answer">Evet, Düzenlenebilir metin seçeneğini işaretlerseniz yazılar UYAP Doküman Editörü'nde değiştirilebilir. Bu seçenekte resimler ve tablo çizgileri aktarılmaz. Görünümü koru seçeneğinde sayfalar görüntü olarak eklenir ve yazı değiştirilemez.</div>
+          </details>
+          <details>
+            <summary><h3>Birden fazla PDF'yi aynı anda çevirebilir miyim?</h3><span class="chev" aria-hidden="true">+</span></summary>
+            <div class="answer">Evet. PDF'leri birlikte seçin. Her PDF için ayrı bir UDF oluşur ve hepsi tek ZIP olarak iner. İsterseniz sıralarını değiştirip hepsini tek UDF dosyasında birleştirebilirsiniz.</div>
+          </details>
+          <details>
+            <summary><h3>E-imzalı PDF'yi çevirirsem imza korunur mu?</h3><span class="chev" aria-hidden="true">+</span></summary>
+            <div class="answer">Hayır. Elektronik imza yalnızca imzalanan dosyaya aittir, UDF'ye geçmez. Oluşan UDF'yi UYAP Doküman Editörü'nde yeniden imzalamanız gerekir. Adımlar <a href="/uyap-pdf/blog/udf-e-imza/">UDF e-imza</a> yazısında.</div>
           </details>
           <details>
             <summary><h3>Dosya boyutu sınırı var mı?</h3><span class="chev" aria-hidden="true">+</span></summary>

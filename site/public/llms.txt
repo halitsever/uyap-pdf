@@ -5,14 +5,15 @@
 > and UDF files back into PDF and Word. The conversion runs entirely in the visitor's browser: no
 > file is uploaded to any server, and the page works offline once loaded.
 
-Each PDF page is rendered in the browser at 200 DPI and embedded into the UDF
-document as a full-page image, so the output looks identical to the source PDF.
-The result opens in the UYAP Doküman Editörü and can be filed through UYAP.
+A PDF becomes a UDF in one of two ways. "Keep the look" renders each page at 200 DPI and embeds
+it as a full-page image, so the output looks identical to the source PDF and scans work too.
+"Editable text" rebuilds the paragraphs from the PDF's text, so they can be changed in the UYAP
+Doküman Editörü; images and table lines are left out.
 
 - Price: free, no account, no installation, no usage limit.
 - Privacy: files never leave the visitor's device; nothing is sent to a server.
-- Input: PDF only, one file at a time. Password-protected PDFs must be unlocked first.
-- Output: a .udf file whose text is not editable, because pages are embedded as images.
+- Input: one or more PDFs, each to its own UDF (ZIP download) or merged into one. Password-protected PDFs must be unlocked first.
+- Output: a .udf file with page images or editable text, as chosen. No OCR.
 - Word documents: use the Word to UDF page below for editable text, or export to PDF first to keep the exact look as page images.
 - Very large PDFs (hundreds of pages) can exhaust browser memory; split them first.
 - Not affiliated with UYAP or e-Devlet.

@@ -77,9 +77,9 @@
         {
           "@type": "Question",
           "name": "PDF'den çevrilen UDF'deki metin düzenlenebilir mi?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Hayır. PDF UDF çevirme aracı her sayfayı 200 DPI'lık bir görüntü olarak gömer, yani UDF taranmış belge gibi olur. Metni sonra düzenlemek istiyorsanız belgeyi Word'den Word UDF çevirme aracıyla çevirin."
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Evet, PDF UDF çevirme aracında Düzenlenebilir metin seçeneğini işaretlerseniz. Taranmış PDF'lerde yazı bulunmadığı için bu seçenek çalışmaz. Belgenin Word hâli elinizdeyse Word UDF çevirme aracı biçimi daha iyi korur."
           }
         },
         {
@@ -192,9 +192,10 @@
           <div class="panel-body">
             <h3>PDF UDF dönüştürücü</h3>
             <p>
-              <a href="/uyap-pdf/">PDF UDF çevirme</a> aracı PDF'nin her sayfasını 200 DPI'lık bir görüntü olarak
-              UDF'ye gömer. Sayfa, PDF'de nasıl görünüyorsa UDF'de de öyle görünür, ama metin düzenlenemez: oluşan
-              dosya taranmış bir belge gibidir. Göndermeye hazır, son hali verilmiş evraklar için uygundur.
+              <a href="/uyap-pdf/">PDF UDF çevirme</a> aracı iki seçenek sunar. Görünümü koru seçeneği her sayfayı
+              200 DPI'lık bir görüntü olarak UDF'ye gömer, taranmış belgelerde de çalışır. Düzenlenebilir metin seçeneği
+              yazıları alır ve UYAP Doküman Editörü'nde değiştirmenize izin verir. Birden fazla PDF'yi birlikte çevirebilir,
+              isterseniz tek UDF'de birleştirebilirsiniz.
               Parola korumalı PDF'ler çevrilmez, önce korumayı kaldırmanız gerekir.
             </p>
             <p class="guide-cta"><a class="btn-primary" href="/uyap-pdf/">PDF'yi UDF'ye çevir</a></p>
@@ -227,7 +228,7 @@
             </p>
             <p>
               Dosyaya sadece bakmanız gerekiyorsa çevirmeden <a href="/uyap-pdf/udf-goruntuleyici/">UDF
-              görüntüleyici</a> ile tarayıcıda açabilirsiniz. Araçlar dosyaları tek tek çevirir.
+              görüntüleyici</a> ile tarayıcıda açabilirsiniz. PDF UDF ve UDF PDF araçları birden fazla dosyayı birlikte çevirir.
             </p>
           </div>
         </section>
@@ -265,7 +266,7 @@
           </details>
           <details>
             <summary><h3>PDF'den çevrilen UDF'deki metin düzenlenebilir mi?</h3><span class="chev" aria-hidden="true">+</span></summary>
-            <div class="answer">Hayır. <a href="/uyap-pdf/">PDF UDF çevirme</a> aracı her sayfayı 200 DPI'lık bir görüntü olarak gömer, yani UDF taranmış belge gibi olur. Metni sonra düzenlemek istiyorsanız belgeyi Word'den <a href="/uyap-pdf/word-udf-cevirme/">Word UDF çevirme</a> aracıyla çevirin.</div>
+            <div class="answer">Evet, <a href="/uyap-pdf/">PDF UDF çevirme</a> aracında Düzenlenebilir metin seçeneğini işaretlerseniz. Taranmış PDF'lerde yazı bulunmadığı için bu seçenek çalışmaz. Belgenin Word hâli elinizdeyse <a href="/uyap-pdf/word-udf-cevirme/">Word UDF çevirme</a> aracı biçimi daha iyi korur.</div>
           </details>
           <details>
             <summary><h3>Oluşan dosyalar e-imzalı mı?</h3><span class="chev" aria-hidden="true">+</span></summary>

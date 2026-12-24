@@ -13,7 +13,7 @@ function escapeHtml(value: string): string {
 
 function formatSize(bytes: number): string {
   const mb = bytes / (1024 * 1024);
-  return mb < 1 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${mb.toFixed(1).replace(".", ",")} MB`;
+  return mb < 1 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${mb.toFixed(1).replace(".", ",")} MB`;
 }
 
 function setStep(n: number): void {
