@@ -1051,3 +1051,45 @@ kbd {
 .tool-table tr:last-child td {
   border-bottom: 0;
 }
+
+/* JPG to UDF: file list */
+.image-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.image-name {
+  overflow-wrap: anywhere;
+}
+
+.image-tools {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.btn-small {
+  white-space: nowrap;
+  word-break: normal;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-small:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.btn-small:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
