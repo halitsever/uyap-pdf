@@ -1054,6 +1054,13 @@ kbd {
 }
 
 /* JPG to UDF: file list */
+/* Long file lists scroll, so the document below stays within reach. */
+.view-files {
+  max-height: 240px;
+  margin-top: 12px;
+  overflow-y: auto;
+}
+
 .image-row {
   display: flex;
   flex-wrap: wrap;

@@ -7,7 +7,7 @@ const STRINGS = {
   tr: {
     stepLabel: (n: number) => `Adım ${n} / 3`,
     docType: "Belge türü",
-    docTypeValue: "UYAP belgesi (.udf)" + (document.body.dataset.udfMode === "view" ? ", tek dosya" : ", bir ya da daha fazla dosya"),
+    docTypeValue: "UYAP belgesi (.udf), bir ya da daha fazla dosya",
     docFile: "UDF dosyası",
     dropTitle: "UDF dosyanızı buraya bırakın",
     dropHint: "veya tıklayıp bilgisayarınızdan seçin",
@@ -24,6 +24,12 @@ const STRINGS = {
     downloadConvert: "PDF dosyasını indir",
     downloadView: "PDF olarak indir",
     another: "Başka dosya aç",
+    copyText: "Metni kopyala",
+    copied: "Metin kopyalandı",
+    copyFailed: "Kopyalanamadı",
+    showFile: "Göster",
+    shownFile: "Açık",
+    fileList: "Seçtiğiniz dosyalar",
     retry: "Tekrar dene",
     signed: "Bu UDF e-imzalı. İmza PDF'ye taşınmaz ve PDF resmî bir suret değildir. UYAP işlemleri için asıl UDF dosyasını saklayın.",
     unknown: "Belgede tanınmayan bazı öğeler var. Metinleri gösterildi, görünümleri asıl belgeden farklı olabilir.",
@@ -44,7 +50,7 @@ const STRINGS = {
   en: {
     stepLabel: (n: number) => `Step ${n} / 3`,
     docType: "Document type",
-    docTypeValue: "UYAP document (.udf)" + (document.body.dataset.udfMode === "view" ? ", single file" : ", one or more files"),
+    docTypeValue: "UYAP document (.udf), one or more files",
     docFile: "UDF file",
     dropTitle: "Drop your UDF file here",
     dropHint: "or click to choose from your computer",
@@ -61,6 +67,12 @@ const STRINGS = {
     downloadConvert: "Download PDF",
     downloadView: "Download as PDF",
     another: "Open another file",
+    copyText: "Copy the text",
+    copied: "Text copied",
+    copyFailed: "Could not copy",
+    showFile: "Show",
+    shownFile: "Open",
+    fileList: "Your files",
     retry: "Try again",
     signed: "This UDF is e-signed. The signature is not carried into the PDF and the PDF is not an official copy. Keep the original UDF for UYAP.",
     unknown: "The document has some elements this tool does not know. Their text is shown, but they may look different from the original.",
@@ -92,6 +104,8 @@ let activeBlobUrl: string | null = null;
 let batchUrls: string[] = [];
 let activePreview: { destroy(): Promise<void> } | null = null;
 let runId = 0;
+/** Files picked together on the viewer page, so the reader can move between them. */
+let viewFiles: File[] = [];
 
 function escapeHtml(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
@@ -125,6 +139,7 @@ async function reset(): Promise<void> {
 
 function renderIdle(): void {
   void reset();
+  viewFiles = [];
   setStep(1);
   panelState.innerHTML = `
     <div class="form-row">
@@ -137,7 +152,7 @@ function renderIdle(): void {
         <span class="pdf-icon" aria-hidden="true"><i></i><i></i><i></i><span class="tag">UDF</span></span>
         <span class="dropzone-title">${t.dropTitle}</span>
         <span class="dropzone-hint">${t.dropHint}</span>
-        <input type="file" id="file-input" accept=".udf" aria-required="true" ${mode === "convert" ? "multiple" : ""} hidden />
+        <input type="file" id="file-input" accept=".udf" aria-required="true" multiple hidden />
       </label>
     </div>`;
   wireDropzone();
@@ -158,16 +173,50 @@ function setStatus(text: string): void {
   if (el) el.textContent = text;
 }
 
-function renderError(html: string): void {
+/** The switcher under an opened document; empty unless several files were picked. */
+function fileList(current: File): string {
+  if (viewFiles.length < 2) return "";
+  const rows = viewFiles
+    .map((f, i) => {
+      const name = escapeHtml(f.name);
+      const action = f === current ? `<strong>${t.shownFile}</strong>` : `<button class="btn-small" type="button" data-view="${i}" aria-label="${name}: ${t.showFile}">${t.showFile}</button>`;
+      return `<tr><td colspan="2"><span class="image-row"><span class="image-name">${name}</span>${action}</span></td></tr>`;
+    })
+    .join("");
+  return `<div class="view-files" id="view-files"><table class="detail-table" aria-label="${t.fileList}"><tbody>${rows}</tbody></table></div>`;
+}
+
+function wireFileList(): void {
+  panelState.querySelectorAll<HTMLButtonElement>("[data-view]").forEach((button) => {
+    button.addEventListener("click", () => void open(viewFiles[Number(button.dataset.view)]));
+  });
+}
+
+function wireCopy(text: string): void {
+  const button = document.getElementById("copy-text");
+  button?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = t.copied;
+    } catch {
+      button.textContent = t.copyFailed;
+    }
+    setTimeout(() => (button.textContent = t.copyText), 2500);
+  });
+}
+
+function renderError(html: string, file?: File): void {
   void reset();
   setStep(1);
   panelState.innerHTML = `
     <div class="notice error"><span class="notice-dot" aria-hidden="true">!</span><span>${html}</span></div>
+    ${file ? fileList(file) : ""}
     <div class="actions"><button class="btn-primary" id="retry" type="button">${t.retry}</button></div>`;
+  wireFileList();
   document.getElementById("retry")!.addEventListener("click", renderIdle);
 }
 
-function renderDone(file: File, pdfName: string, pageCount: number, signed: boolean, hasUnknown: boolean): void {
+function renderDone(file: File, pdfName: string, pageCount: number, signed: boolean, hasUnknown: boolean, text: string): void {
   setStep(3);
   const notes = [signed && t.signed, hasUnknown && t.unknown]
     .filter(Boolean)
@@ -186,11 +235,15 @@ function renderDone(file: File, pdfName: string, pageCount: number, signed: bool
       [t.fileName, file.name],
       [t.pages, String(pageCount)],
     ])}
+    ${fileList(file)}
     <div class="actions">
       <a class="${mode === "view" ? "btn-secondary" : "btn-download"}" id="download" href="${activeBlobUrl}" download="${escapeHtml(pdfName)}">${mode === "view" ? t.downloadView : t.downloadConvert}</a>
+      ${mode === "view" && text ? `<button class="btn-secondary" id="copy-text" type="button">${t.copyText}</button>` : ""}
       <button class="btn-secondary" id="again" type="button">${t.another}</button>
     </div>`;
   document.getElementById("again")!.addEventListener("click", renderIdle);
+  wireFileList();
+  wireCopy(text);
 }
 
 async function open(file: File | undefined | null): Promise<void> {
@@ -198,12 +251,12 @@ async function open(file: File | undefined | null): Promise<void> {
   await reset();
   const run = runId;
   if (/\.pdf$/i.test(file.name) || file.type === "application/pdf") {
-    renderError(`${t.isPdf} <a href="${t.pdfHome}">${t.isPdfLink}</a>`);
+    renderError(`${t.isPdf} <a href="${t.pdfHome}">${t.isPdfLink}</a>`, file);
     return;
   }
   renderWorking(file, t.reading);
   try {
-    const [{ convertUdf, showPreview }, data] = await Promise.all([import("./udf/browser.js"), file.arrayBuffer()]);
+    const [{ convertUdf, showPreview, plainText }, data] = await Promise.all([import("./udf/browser.js"), file.arrayBuffer()]);
     if (run !== runId) return;
     setStatus(t.building);
     const { doc, pdf } = await convertUdf(data);
@@ -218,18 +271,23 @@ async function open(file: File | undefined | null): Promise<void> {
     }
     activePreview = preview;
     const pdfName = file.name.replace(/\.udf$/i, "") + ".pdf";
-    renderDone(file, pdfName, preview.pageCount, doc.signed, doc.unknownElements.length > 0);
+    renderDone(file, pdfName, preview.pageCount, doc.signed, doc.unknownElements.length > 0, plainText(doc));
   } catch (e) {
     if (run !== runId) return;
     console.error("[udf]", e);
     const code = (e as { code?: string }).code;
-    renderError(code === "not-zip" || code === "no-content" ? t.notUdf : t.failed);
+    renderError(code === "not-zip" || code === "no-content" ? t.notUdf : t.failed, file);
   }
 }
 
-/** Several files: a list of downloads instead of a preview. One bad file does not stop the others. */
+/** Several files to convert: a list of downloads instead of a preview. One bad file does not stop the others. */
 async function openAll(files: File[]): Promise<void> {
-  if (mode === "view" || files.length < 2) return open(files[0]);
+  if (mode === "view") {
+    if (!files.length) return;
+    viewFiles = files;
+    return open(files[0]);
+  }
+  if (files.length < 2) return open(files[0]);
   await reset();
   const run = runId;
   const [{ convertUdf }, { zipFiles }] = await Promise.all([import("./udf/browser.js"), import("./zip.js")]);
