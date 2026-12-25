@@ -78,6 +78,14 @@
               },
               {
                 "@type": "Question",
+                "name": "Birden fazla UDF dosyası aynı anda Word'e çevrilebilir mi?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Evet. Dosyaları birlikte seçin ya da hepsini aynı anda alana bırakın. Her UDF ayrı bir Word dosyası olur. Dosyaları tek tek veya bir ZIP içinde indirebilirsiniz. Biri açılmazsa diğerleri yine çevrilir."
+                }
+              },
+              {
+                "@type": "Question",
                 "name": "Word dosyasındaki metni düzenleyebilir miyim?",
                 "acceptedAnswer": {
                   "@type": "Answer",
@@ -186,7 +194,7 @@
           <div class="panel-body">
             <p class="lead">
               UDF dosyanızı aşağıya bırakın. Araç belgeyi okur ve düzenlenebilir bir Word dosyası (.docx) hazırlar.
-              Ücretsizdir, üyelik veya program kurulumu istemez.
+              Aynı anda birden fazla UDF de seçebilirsiniz. Ücretsizdir, üyelik veya program kurulumu istemez.
             </p>
             <div class="notice">
               <span class="notice-dot" aria-hidden="true">i</span>
@@ -196,7 +204,7 @@
             <div id="panel-state" aria-live="polite">
               <div class="form-row">
                 <span class="form-label">Belge türü <span class="req" aria-hidden="true">*</span></span>
-                <span class="form-value">UYAP belgesi (.udf), tek dosya</span>
+                <span class="form-value">UYAP belgesi (.udf), bir veya daha fazla dosya</span>
               </div>
               <div class="form-row">
                 <span class="form-label">UDF dosyası <span class="req" aria-hidden="true">*</span></span>
@@ -205,9 +213,9 @@
                     <i></i><i></i><i></i>
                     <span class="tag">UDF</span>
                   </span>
-                  <span class="dropzone-title">UDF dosyanızı buraya bırakın</span>
+                  <span class="dropzone-title">UDF dosyalarınızı buraya bırakın</span>
                   <span class="dropzone-hint">veya tıklayıp bilgisayarınızdan seçin</span>
-                  <input type="file" id="file-input" accept=".udf" aria-required="true" hidden />
+                  <input type="file" id="file-input" accept=".udf" aria-required="true" multiple hidden />
                 </label>
               </div>
             </div>
@@ -298,6 +306,14 @@
             <div class="answer">
               UDF dosyasını bu sayfadaki alana bırakın. Word dosyası birkaç saniye içinde hazırlanır, Word dosyasını
               indir düğmesiyle kaydedersiniz. Program kurmanız gerekmez.
+            </div>
+          </details>
+          <details>
+            <summary><h3>Birden fazla UDF dosyası aynı anda Word'e çevrilebilir mi?</h3><span class="chev" aria-hidden="true">+</span></summary>
+            <div class="answer">
+              Evet. Dosyaları birlikte seçin ya da hepsini aynı anda alana bırakın. Her UDF ayrı bir Word
+              dosyası olur. Dosyaları tek tek veya bir ZIP içinde indirebilirsiniz. Biri açılmazsa
+              diğerleri yine çevrilir.
             </div>
           </details>
           <details>

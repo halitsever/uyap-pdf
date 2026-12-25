@@ -41,9 +41,9 @@ const STRINGS = {
     failed: "Belge çevrilemedi. Dosya bozuk olabilir, lütfen tekrar deneyin.",
     notes: NOTES_TR,
     "udf-to-word": {
-      docTypeValue: "UYAP belgesi (.udf), tek dosya",
+      docTypeValue: "UYAP belgesi (.udf), bir veya daha fazla dosya",
       docFile: "UDF dosyası",
-      dropTitle: "UDF dosyanızı buraya bırakın",
+      dropTitle: "UDF dosyalarınızı buraya bırakın",
       accept: ".udf",
       tag: "UDF",
       building: "Word dosyası oluşturuluyor.",
@@ -61,9 +61,9 @@ const STRINGS = {
       notMine: "Seçilen dosya bir UDF belgesi değil. Lütfen .udf uzantılı bir dosya seçin.",
     },
     "word-to-udf": {
-      docTypeValue: "Word belgesi (.docx), tek dosya",
+      docTypeValue: "Word belgesi (.docx), bir veya daha fazla dosya",
       docFile: "Word dosyası",
-      dropTitle: "Word dosyanızı buraya bırakın",
+      dropTitle: "Word dosyalarınızı buraya bırakın",
       accept: ".docx",
       tag: "DOCX",
       building: "UDF oluşturuluyor.",
@@ -85,6 +85,15 @@ const STRINGS = {
     isPdf: "Bu bir PDF dosyası. PDF'yi UDF'ye çevirmek için",
     isPdfLink: "PDF UDF çevirme sayfasını kullanın.",
     pdfHome: "/uyap-pdf/",
+    batchStatus: (name: string, n: number, total: number) => `${name} çevriliyor (${n} / ${total}).`,
+    batchDone: (n: number) => `${n} dosya hazır`,
+    batchNone: "Hiçbir dosya çevrilemedi",
+    batchFailed: (n: number) => `${n} dosya çevrilemedi, nedeni aşağıda.`,
+    batchSub: "Dosyaları tek tek ya da hepsini bir ZIP içinde indirebilirsiniz.",
+    batchReason: "Nedeni her dosyanın yanında yazıyor.",
+    save: "İndir",
+    saveLabel: (name: string) => `${name} dosyasını indir`,
+    saveAll: "Hepsini indir (ZIP)",
     previewNote: "Önizleme bu sitenin UDF çizimidir. UYAP Doküman Editörü'nde satır sonları yer yer farklı düşebilir.",
   },
   en: {
@@ -100,9 +109,9 @@ const STRINGS = {
     failed: "The document could not be converted. The file may be corrupted, please try again.",
     notes: NOTES_EN,
     "udf-to-word": {
-      docTypeValue: "UYAP document (.udf), single file",
+      docTypeValue: "UYAP document (.udf), one or more files",
       docFile: "UDF file",
-      dropTitle: "Drop your UDF file here",
+      dropTitle: "Drop your UDF files here",
       accept: ".udf",
       tag: "UDF",
       building: "Building the Word file.",
@@ -119,9 +128,9 @@ const STRINGS = {
       notMine: "The selected file is not a UDF document. Please choose a .udf file.",
     },
     "word-to-udf": {
-      docTypeValue: "Word document (.docx), single file",
+      docTypeValue: "Word document (.docx), one or more files",
       docFile: "Word file",
-      dropTitle: "Drop your Word file here",
+      dropTitle: "Drop your Word files here",
       accept: ".docx",
       tag: "DOCX",
       building: "Building the UDF.",
@@ -143,6 +152,15 @@ const STRINGS = {
     isPdf: "This is a PDF file. To turn a PDF into UDF, use the",
     isPdfLink: "PDF to UDF converter.",
     pdfHome: "/uyap-pdf/en/",
+    batchStatus: (name: string, n: number, total: number) => `Converting ${name} (${n} of ${total}).`,
+    batchDone: (n: number) => `${n} ${n === 1 ? "file" : "files"} ready`,
+    batchNone: "No file could be converted",
+    batchFailed: (n: number) => `${n} ${n === 1 ? "file" : "files"} could not be converted, see the reason below.`,
+    batchSub: "Download the files one by one, or all of them in a ZIP.",
+    batchReason: "The reason is next to each file.",
+    save: "Download",
+    saveLabel: (name: string) => `Download ${name}`,
+    saveAll: "Download all (ZIP)",
     previewNote: "The preview is this site's drawing of the UDF. Line breaks may fall differently in UYAP Doküman Editörü.",
   },
 };
@@ -156,7 +174,7 @@ const panelState = document.getElementById("panel-state")!;
 const stepLabel = document.getElementById("step-label")!;
 const previewEl = document.getElementById("udf-preview")!;
 
-let activeBlobUrl: string | null = null;
+let blobUrls: string[] = [];
 let activePreview: { destroy(): Promise<void> } | null = null;
 let runId = 0;
 
@@ -186,8 +204,8 @@ async function reset(): Promise<void> {
   runId++;
   if (activePreview) await activePreview.destroy().catch(() => undefined);
   activePreview = null;
-  if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
-  activeBlobUrl = null;
+  blobUrls.forEach((url) => URL.revokeObjectURL(url));
+  blobUrls = [];
   previewEl.replaceChildren();
   previewEl.hidden = true;
 }
@@ -206,7 +224,7 @@ function renderIdle(): void {
         <span class="pdf-icon" aria-hidden="true"><i></i><i></i><i></i><span class="tag">${m.tag}</span></span>
         <span class="dropzone-title">${m.dropTitle}</span>
         <span class="dropzone-hint">${lang === "en" ? "or click to choose from your computer" : "veya tıklayıp bilgisayarınızdan seçin"}</span>
-        <input type="file" id="file-input" accept="${m.accept}" aria-required="true" hidden />
+        <input type="file" id="file-input" accept="${m.accept}" aria-required="true" multiple hidden />
       </label>
     </div>`;
   wireDropzone();
@@ -236,7 +254,7 @@ function renderError(html: string): void {
   document.getElementById("retry")!.addEventListener("click", renderIdle);
 }
 
-function renderDone(file: File, outName: string, outSize: number, notes: string[]): void {
+function renderDone(file: File, outName: string, out: Uint8Array, notes: string[]): void {
   setStep(3);
   panelState.innerHTML = `
     <div class="notice success">
@@ -246,10 +264,10 @@ function renderDone(file: File, outName: string, outSize: number, notes: string[
     ${notes.map(notice).join("")}
     ${detailTable([
       [t.fileName, file.name],
-      [t.output, `${outName} (${formatSize(outSize)})`],
+      [t.output, `${outName} (${formatSize(out.length)})`],
     ])}
     <div class="actions">
-      <a class="btn-download" id="download" href="${activeBlobUrl}" download="${escapeHtml(outName)}">${m.download}</a>
+      <a class="btn-download" id="download" href="${blobUrl(out)}" download="${escapeHtml(outName)}">${m.download}</a>
       <button class="btn-secondary" id="again" type="button">${t.another}</button>
     </div>`;
   document.getElementById("again")!.addEventListener("click", renderIdle);
@@ -281,62 +299,130 @@ function base(name: string): string {
   return name.replace(/\.(udf|docx|docm|doc)$/i, "");
 }
 
-async function open(file: File | undefined | null): Promise<void> {
-  if (!file) return;
+function blobUrl(data: Uint8Array | Blob): string {
+  const type = mode === "udf-to-word" ? "application/vnd.openxmlformats-officedocument.wordprocessingml.document" : "application/octet-stream";
+  const url = URL.createObjectURL(data instanceof Blob ? data : new Blob([data.slice().buffer], { type }));
+  blobUrls.push(url);
+  return url;
+}
+
+/** Why a file cannot be converted here, judged by its name; null when it can be tried. Returns HTML. */
+function wrongFile(file: File): string | null {
+  const name = file.name.toLowerCase();
+  if (/\.pdf$/.test(name) || file.type === "application/pdf") return `${t.isPdf} <a href="${t.pdfHome}">${t.isPdfLink}</a>`;
+  const otherSide = mode === "udf-to-word" ? /\.(docx|docm|doc)$/.test(name) : /\.udf$/.test(name);
+  return otherSide ? `${m.wrongType} <a href="${m.wrongHref}">${m.wrongLink}</a>` : null;
+}
+
+function failure(e: unknown): string {
+  const code = (e as { code?: string }).code;
+  if (code === "doc-binary") return t.docBinary;
+  if (code === "rtf") return t.rtf;
+  if (code === "encrypted") return t.encrypted;
+  return code === "not-zip" || code === "no-content" || code === "not-docx" ? m.notMine : t.failed;
+}
+
+interface Converted {
+  out: Uint8Array;
+  notes: string[];
+  previewSource: ArrayBuffer | Uint8Array;
+}
+
+async function convert(file: File): Promise<Converted> {
+  const [lib, data] = await Promise.all([import("./udf/word-browser.js"), file.arrayBuffer()]);
+  if (mode === "word-to-udf") {
+    const { udf, notes } = await lib.wordToUdf(data);
+    return { out: udf, notes: notes.map((n) => t.notes[n]).filter(Boolean), previewSource: udf };
+  }
+  const { doc, docx, imagesOnly } = await lib.udfToWord(data);
+  const own = t["udf-to-word"];
+  const notes = [doc.signed && own.signed, imagesOnly && own.imagesOnly, doc.unknownElements.length > 0 && own.unknown].filter((x): x is string => !!x);
+  return { out: docx, notes, previewSource: data };
+}
+
+async function openOne(file: File): Promise<void> {
   await reset();
   const run = runId;
-  const name = file.name.toLowerCase();
-  if (/\.pdf$/.test(name) || file.type === "application/pdf") {
-    renderError(`${t.isPdf} <a href="${t.pdfHome}">${t.isPdfLink}</a>`);
+  const wrong = wrongFile(file);
+  if (wrong) {
+    renderError(wrong);
     return;
   }
-  const otherSide = mode === "udf-to-word" ? /\.(docx|docm|doc)$/.test(name) : /\.udf$/.test(name);
-  if (otherSide) {
-    renderError(`${m.wrongType} <a href="${m.wrongHref}">${m.wrongLink}</a>`);
-    return;
-  }
-  renderWorking(file, t.reading);
+  renderWorking(file, m.building);
   try {
-    const [lib, data] = await Promise.all([import("./udf/word-browser.js"), file.arrayBuffer()]);
+    const { out, notes, previewSource } = await convert(file);
     if (run !== runId) return;
-    setStatus(m.building);
-    let out: Uint8Array;
-    let notes: string[] = [];
-    let previewSource: ArrayBuffer | Uint8Array;
-    if (mode === "udf-to-word") {
-      const result = await lib.udfToWord(data);
-      out = result.docx;
-      notes = [result.doc.signed && t["udf-to-word"].signed, result.imagesOnly && t["udf-to-word"].imagesOnly, result.doc.unknownElements.length > 0 && t["udf-to-word"].unknown].filter(
-        (x): x is string => !!x,
-      );
-      previewSource = data;
-    } else {
-      const result = await lib.wordToUdf(data);
-      out = result.udf;
-      notes = result.notes.map((n) => t.notes[n]).filter(Boolean);
-      previewSource = out;
-    }
-    if (run !== runId) return;
-    const type = mode === "udf-to-word" ? "application/vnd.openxmlformats-officedocument.wordprocessingml.document" : "application/octet-stream";
-    activeBlobUrl = URL.createObjectURL(new Blob([out.slice().buffer], { type }));
-    renderDone(file, base(file.name) + m.ext, out.length, notes);
+    renderDone(file, base(file.name) + m.ext, out, notes);
     await preview(previewSource, run);
   } catch (e) {
     if (run !== runId) return;
     console.error("[word]", e);
-    const code = (e as { code?: string }).code;
-    renderError(
-      code === "doc-binary"
-        ? t.docBinary
-        : code === "rtf"
-          ? t.rtf
-          : code === "encrypted"
-            ? t.encrypted
-            : code === "not-zip" || code === "no-content" || code === "not-docx"
-              ? m.notMine
-              : t.failed,
-    );
+    renderError(failure(e));
   }
+}
+
+/** Several files: one bad file does not stop the others, and there is no preview. */
+async function openMany(files: File[]): Promise<void> {
+  await reset();
+  const run = runId;
+  setStep(2);
+  panelState.innerHTML = `<div class="actions"><span class="status-text" id="status-text" role="status">${t.reading}</span></div>`;
+  const used = new Set<string>();
+  const ready: { name: string; data: Uint8Array }[] = [];
+  const rows: string[] = [];
+  for (const [i, file] of files.entries()) {
+    setStatus(t.batchStatus(file.name, i + 1, files.length));
+    const source = `<td>${escapeHtml(file.name)}</td>`;
+    let reason = wrongFile(file);
+    if (!reason) {
+      try {
+        const { out, notes } = await convert(file);
+        if (run !== runId) return;
+        let name = base(file.name) + m.ext;
+        for (let n = 2; used.has(name.toLowerCase()); n++) name = `${base(file.name)} (${n})${m.ext}`;
+        used.add(name.toLowerCase());
+        ready.push({ name, data: out });
+        const safe = escapeHtml(name);
+        const extra = notes.map((n) => `<span class="result-note">${n}</span>`).join("");
+        rows.push(
+          `<tr>${source}<td><span class="image-row"><span class="image-name">${safe} (${formatSize(out.length)})</span><a class="btn-small" data-download href="${blobUrl(out)}" download="${safe}" aria-label="${escapeHtml(t.saveLabel(name))}">${t.save}</a></span>${extra}</td></tr>`,
+        );
+        continue;
+      } catch (e) {
+        console.error("[word]", file.name, e);
+        reason = failure(e);
+      }
+    }
+    if (run !== runId) return;
+    rows.push(`<tr>${source}<td><span class="result-note">${reason}</span></td></tr>`);
+  }
+  let zip = "";
+  if (ready.length > 1) {
+    const { zipFiles } = await import("./zip.js");
+    const packed = await zipFiles(ready);
+    if (run !== runId) return;
+    zip = `<a class="btn-download" id="download-all" href="${blobUrl(packed)}" download="${mode === "udf-to-word" ? "word" : "udf"}.zip">${t.saveAll}</a>`;
+  }
+  const failed = files.length - ready.length;
+  const sub = !ready.length ? t.batchReason : failed ? t.batchFailed(failed) : t.batchSub;
+  setStep(ready.length ? 3 : 2);
+  panelState.innerHTML = `
+    <div class="notice ${ready.length ? "success" : "error"}">
+      <span class="notice-dot" aria-hidden="true">${ready.length ? "✓" : "!"}</span>
+      <span><strong>${ready.length ? t.batchDone(ready.length) : t.batchNone}</strong><span class="sub">${sub}</span></span>
+    </div>
+    <table class="detail-table"><tbody>${rows.join("")}</tbody></table>
+    <div class="actions">
+      ${zip}
+      <button class="btn-secondary" id="again" type="button">${t.another}</button>
+    </div>`;
+  document.getElementById("again")!.addEventListener("click", renderIdle);
+}
+
+function open(list: FileList | null | undefined): void {
+  const files = [...(list ?? [])];
+  if (files.length === 1) void openOne(files[0]);
+  else if (files.length) void openMany(files);
 }
 
 function wireDropzone(): void {
@@ -344,9 +430,8 @@ function wireDropzone(): void {
   const input = document.getElementById("file-input") as HTMLInputElement | null;
   if (!zone || !input) return;
   input.addEventListener("change", () => {
-    const file = input.files?.[0];
+    open(input.files);
     input.value = "";
-    void open(file);
   });
   zone.addEventListener("dragover", (e) => {
     e.preventDefault();
@@ -356,7 +441,7 @@ function wireDropzone(): void {
   zone.addEventListener("drop", (e) => {
     e.preventDefault();
     zone.classList.remove("dragover");
-    void open(e.dataTransfer?.files?.[0]);
+    open(e.dataTransfer?.files);
   });
 }
 
