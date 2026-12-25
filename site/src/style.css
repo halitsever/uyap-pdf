@@ -895,6 +895,11 @@ a:hover {
   .layout {
     grid-template-columns: 1fr;
   }
+
+  /* One column: the tool or the article comes first, the menu after it. */
+  .sidemenu {
+    order: 1;
+  }
 }
 
 @media (max-width: 700px) {

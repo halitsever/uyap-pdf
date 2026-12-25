@@ -105,8 +105,8 @@ async function waitForServer(): Promise<void> {
   throw new Error("vite preview did not start");
 }
 
-async function download(page: Page): Promise<Uint8Array> {
-  const base64 = await page.$eval("#download", async (a) => {
+async function download(page: Page, link = "#download"): Promise<Uint8Array> {
+  const base64 = await page.$eval(link, async (a) => {
     const blob = await (await fetch((a as HTMLAnchorElement).href)).blob();
     const buf = new Uint8Array(await blob.arrayBuffer());
     let s = "";
@@ -210,6 +210,58 @@ try {
     } catch (e) {
       failures++;
       console.log(`not ok ${c.name}: ${(e as Error).message}`);
+    } finally {
+      await page.close();
+    }
+  }
+
+  // Several files at once: a bad one gets its reason, the others still convert, and equal names stay apart.
+  const batch = [
+    {
+      path: "/uyap-pdf/word-udf-cevirme/",
+      files: { "bir.docx": await wordDocx(), "iki.docx": await wordDocx(), "eski.doc": new Uint8Array([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]), "yanlis.pdf": new Uint8Array([1]) },
+      names: ["bir.udf", "iki.udf"],
+      rows: 4,
+    },
+    {
+      path: "/uyap-pdf/en/udf-to-word/",
+      files: { "one.udf": await zipUdf(tablesFixture()), "two.UDF": await zipUdf(listsFixture()) },
+      names: ["one.docx", "two.docx"],
+      rows: 2,
+    },
+  ];
+  for (const { path, files, names, rows } of batch) {
+    const page = await browser.newPage();
+    try {
+      const paths = Object.entries(files).map(([name, bytes]) => {
+        const file = join(out, name);
+        writeFileSync(file, bytes);
+        return file;
+      });
+      await page.goto(`${ORIGIN}${path}`, { waitUntil: "networkidle0" });
+      const input = (await page.$("input#file-input")) as ElementHandle<HTMLInputElement> | null;
+      await input!.uploadFile(...paths);
+      await page.waitForSelector("#download-all", { timeout: 60_000 });
+      assert.deepEqual(await page.$$eval("[data-download]", (els) => els.map((e) => e.getAttribute("download"))), names);
+      assert.equal(await page.$$eval("#panel-state tr", (els) => els.length), rows);
+      const zip = await JSZip.loadAsync(await download(page, "#download-all"));
+      assert.deepEqual(Object.keys(zip.files), names);
+      for (const name of names) {
+        const bytes = await zip.file(name)!.async("uint8array");
+        const text = name.endsWith(".udf") ? texts((await readUdf(bytes)).body) : (await mammoth.extractRawText({ buffer: Buffer.from(bytes) })).value;
+        assert.ok(text.trim().length > 20, `${name} has text`);
+      }
+      for (const width of [1440, 390]) {
+        await page.setViewport({ width, height: 900 });
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, `no overflow at ${width}`);
+        await page.screenshot({ path: join(out, `batch-${names[0]}-${width}.png`) });
+      }
+      await page.click("#again");
+      assert.ok(await page.$("#dropzone"), "back to the start");
+      console.log(`ok several files ${path}`);
+    } catch (e) {
+      failures++;
+      console.log(`not ok several files ${path}: ${(e as Error).message}`);
     } finally {
       await page.close();
     }

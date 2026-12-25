@@ -60,6 +60,14 @@
               },
               {
                 "@type": "Question",
+                "name": "Can I convert several Word files at once?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Select the files together or drop them all at once. Each Word file becomes its own UDF, and you can download them one by one or in a ZIP. If one file fails, the others are still converted."
+                }
+              },
+              {
+                "@type": "Question",
                 "name": "Is the text in the UDF editable?",
                 "acceptedAnswer": {
                   "@type": "Answer",
@@ -149,7 +157,7 @@
           <div class="panel-body">
             <p class="lead">
               Drop your Word file (.docx) below. The tool reads the document and builds a UDF whose text stays editable.
-              Free, no account, nothing to install.
+              You can pick several files at once. Free, no account, nothing to install.
             </p>
             <div class="notice">
               <span class="notice-dot" aria-hidden="true">i</span>
@@ -159,7 +167,7 @@
             <div id="panel-state" aria-live="polite">
               <div class="form-row">
                 <span class="form-label">Document type <span class="req" aria-hidden="true">*</span></span>
-                <span class="form-value">Word document (.docx), single file</span>
+                <span class="form-value">Word document (.docx), one or more files</span>
               </div>
               <div class="form-row">
                 <span class="form-label">Word file <span class="req" aria-hidden="true">*</span></span>
@@ -168,9 +176,9 @@
                     <i></i><i></i><i></i>
                     <span class="tag">DOCX</span>
                   </span>
-                  <span class="dropzone-title">Drop your Word file here</span>
+                  <span class="dropzone-title">Drop your Word files here</span>
                   <span class="dropzone-hint">or click to choose from your computer</span>
-                  <input type="file" id="file-input" accept=".docx" aria-required="true" hidden />
+                  <input type="file" id="file-input" accept=".docx" aria-required="true" multiple hidden />
                 </label>
               </div>
             </div>
@@ -266,6 +274,14 @@
             <div class="answer">
               Drop the Word file (.docx) on this page. The UDF is ready within seconds and the download button saves it.
               Open it in the UYAP Document Editor to check it before filing.
+            </div>
+          </details>
+          <details>
+            <summary><h3>Can I convert several Word files at once?</h3><span class="chev" aria-hidden="true">+</span></summary>
+            <div class="answer">
+              Yes. Select the files together or drop them all at once. Each Word file becomes its own UDF,
+              and you can download them one by one or in a ZIP. If one file fails, the others are still
+              converted.
             </div>
           </details>
           <details>

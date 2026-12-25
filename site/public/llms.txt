@@ -36,7 +36,8 @@ and the editor's own attribute names. Legacy binary .doc files are not read; the
 must be saved as .docx in Word first. UDF to Word turns a .udf file into an
 editable .docx with paragraphs, run formatting, tab stops, lists, tables, images,
 page setup, header, footer and page numbers. Neither direction carries an
-e-signature.
+e-signature. Both pages take several files at once: each file is converted on its
+own and the results download one by one or as a ZIP.
 
 The PDF to UDF conversion is published on npm as `uyap-udf` (`npm install uyap-udf`,
 then `convertPdfBufferToUdf`), requiring no system dependencies since PDF
