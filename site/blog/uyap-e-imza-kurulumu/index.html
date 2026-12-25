@@ -4,23 +4,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0b2c47" />
-    <title>UYAP E-İmza Kurulumu: Sürücü, Java ve Giriş Adımları</title>
-    <meta name="description" content="UYAP e-imza kurulumu: kart okuyucu ve akıllı kart sürücüsü, Java, UYAP Editör ve Vatandaş Portal&#x27;a e-imzayla giriş. Resmî sayfalara dayanan sade bir sıra." />
+    <title>UYAP E-İmza Kurulumu ve E-İmza Görmüyor Sorunu</title>
+    <meta name="description" content="UYAP e-imza kurulumu adım adım: sürücüler, Java, UYAP Editör ve portala giriş. UYAP e-imzayı görmüyorsa ya da imza atılmıyorsa sırayla bakılacak yerler." />
     <link rel="canonical" href="https://projects.halit.org/uyap-pdf/blog/uyap-e-imza-kurulumu/" />
     <link rel="icon" type="image/svg+xml" href="/uyap-pdf/favicon.svg" />
     <link rel="apple-touch-icon" href="/uyap-pdf/apple-touch-icon.png" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="UDF Çevirici" />
-    <meta property="og:title" content="UYAP E-İmza Kurulumu: Sürücü, Java ve Giriş Adımları" />
-    <meta property="og:description" content="UYAP e-imza kurulumu: kart okuyucu ve akıllı kart sürücüsü, Java, UYAP Editör ve Vatandaş Portal&#x27;a e-imzayla giriş. Resmî sayfalara dayanan sade bir sıra." />
+    <meta property="og:title" content="UYAP E-İmza Kurulumu ve E-İmza Görmüyor Sorunu" />
+    <meta property="og:description" content="UYAP e-imza kurulumu adım adım: sürücüler, Java, UYAP Editör ve portala giriş. UYAP e-imzayı görmüyorsa ya da imza atılmıyorsa sırayla bakılacak yerler." />
     <meta property="og:url" content="https://projects.halit.org/uyap-pdf/blog/uyap-e-imza-kurulumu/" />
     <meta property="og:image" content="https://projects.halit.org/uyap-pdf/og-tr.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="tr_TR" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="UYAP E-İmza Kurulumu: Sürücü, Java ve Giriş Adımları" />
-    <meta name="twitter:description" content="UYAP e-imza kurulumu: kart okuyucu ve akıllı kart sürücüsü, Java, UYAP Editör ve Vatandaş Portal&#x27;a e-imzayla giriş. Resmî sayfalara dayanan sade bir sıra." />
+    <meta name="twitter:title" content="UYAP E-İmza Kurulumu ve E-İmza Görmüyor Sorunu" />
+    <meta name="twitter:description" content="UYAP e-imza kurulumu adım adım: sürücüler, Java, UYAP Editör ve portala giriş. UYAP e-imzayı görmüyorsa ya da imza atılmıyorsa sırayla bakılacak yerler." />
     <meta name="twitter:image" content="https://projects.halit.org/uyap-pdf/og-tr.png" />
     <script type="application/ld+json">
       {
@@ -29,11 +29,11 @@
           {
             "@type": "BlogPosting",
             "headline": "UYAP için e-imza kurulumu adım adım",
-            "description": "UYAP e-imza kurulumu: kart okuyucu ve akıllı kart sürücüsü, Java, UYAP Editör ve Vatandaş Portal'a e-imzayla giriş. Resmî sayfalara dayanan sade bir sıra.",
+            "description": "UYAP e-imza kurulumu adım adım: sürücüler, Java, UYAP Editör ve portala giriş. UYAP e-imzayı görmüyorsa ya da imza atılmıyorsa sırayla bakılacak yerler.",
             "url": "https://projects.halit.org/uyap-pdf/blog/uyap-e-imza-kurulumu/",
             "mainEntityOfPage": "https://projects.halit.org/uyap-pdf/blog/uyap-e-imza-kurulumu/",
             "datePublished": "2026-11-28",
-            "dateModified": "2026-11-28",
+            "dateModified": "2026-12-25",
             "inLanguage": "tr",
             "image": "https://projects.halit.org/uyap-pdf/og-tr.png",
             "keywords": "uyap e imza kurulum",
@@ -127,8 +127,8 @@
         <section class="panel">
           <div class="panel-head"><h1>UYAP için e-imza kurulumu adım adım</h1></div>
           <div class="panel-body">
-            <p class="post-meta">Halit Sever · <time datetime="2026-11-28">28 Kasım 2026</time></p>
-            <p class="lead">E-imza kartı ve kart okuyucu elinize geçtiğinde UYAP'ta kullanabilmek için bilgisayara birkaç parça kurmanız gerekir: sürücüler, bazı işlemler için Java ve UYAP Editör. Bu yazı sırayı, e-imza sağlayıcısı Kamu SM ve UYAP'ın kendi sayfalarına dayanarak anlatıyor.</p>
+            <p class="post-meta">Halit Sever · <time datetime="2026-11-28">28 Kasım 2026</time> · <time datetime="2026-12-25">25 Aralık 2026</time>'da güncellendi</p>
+            <p class="lead">E-imza kartı ve kart okuyucu elinize geçtiğinde UYAP'ta kullanabilmek için bilgisayara birkaç parça kurmanız gerekir: sürücüler, bazı işlemler için Java ve UYAP Editör. Bu yazı sırayı, e-imza sağlayıcısı Kamu SM ve UYAP'ın kendi sayfalarına dayanarak anlatıyor. Kurulumu yaptıysanız ama kart tanınmıyorsa <a href="#e-imza-gormuyor">UYAP e-imzayı görmüyor</a> bölümüne geçin.</p>
           </div>
         </section>
 
@@ -215,6 +215,41 @@
           </div>
         </section>
 
+        <section class="panel" id="e-imza-gormuyor">
+          <div class="panel-head"><h2>UYAP e-imzayı görmüyor: nereye bakmalı?</h2></div>
+          <div class="panel-body">
+            <p>Sorun kartta, okuyucuda, sürücüde ya da editörde olabilir. Aşağıdaki sıra en kolay kontrolden başlıyor.</p>
+            <ol>
+              <li><strong>Bağlantı.</strong> Kart okuyucuyu çıkarıp başka bir USB girişine takın. Çoklayıcı kullanıyorsanız
+              okuyucuyu doğrudan bilgisayara bağlayın. Kartın okuyucuya tam oturduğundan emin olun.</li>
+              <li><strong>İki sürücü birden.</strong> Kart okuyucu sürücüsü ile akıllı kart sürücüsü ayrı kurulumlardır. İlki
+              eksikse okuyucu, ikincisi eksikse karttaki sertifika tanınmaz. Kamu SM kullanıyorsanız ikisi de
+              <a href="https://kamusm.bilgem.tubitak.gov.tr/islemler/surucu_yukleme_servisi/">Sürücü Yükleme Servisi</a>'nde.
+              Listeden size gönderilen okuyucunun modelini seçin.</li>
+              <li><strong>PIN kilidi.</strong> PIN üç kez yanlış girildiyse kart takılı olsa da imza atılamaz. Kilidi
+              <a href="/uyap-pdf/blog/e-imza-pin-bloke-kaldirma/">e-imza PIN bloke kaldırma</a> yazısındaki adımlarla açın.
+              AKİS Kart İzleme Aracı'nda PUK denemeyin: <a href="https://kamusm.bilgem.tubitak.gov.tr/dokumanlar/yonergeler/nes/nes_kilit_cozme/">Kamu SM'nin uyarısına göre</a>
+              üç hatalı PUK kartı kullanılamaz hale getirir ve kart ücretli yenilenir.</li>
+              <li><strong>Sertifikanın süresi.</strong> Süresi dolmuş sertifikayla imza atılamaz. Kamu SM'de bitiş tarihi
+              Online İşlemler'deki <strong>Sertifika Listele</strong> ekranında yazar. Yeni kartınız geldiyse
+              <a href="https://kamusm.bilgem.tubitak.gov.tr/islemler/sertifikami_aldim_ne_yapmaliyim/">eskisinin süresi dolmadan yenisini kullanamazsınız</a>,
+              bu yüzden eski kartı hemen atmayın.</li>
+              <li><strong>Editörün sürümü.</strong> Giriş çalışıyor ama belge imzalanmıyorsa editöre bakın. UYAP, imza için son
+              sürümün kurulu olmasını istiyor. Sürüm güncelse
+              <a href="/uyap-pdf/blog/uyap-editor-acilmiyor/">UYAP Editör açılmıyor</a> yazısındaki ayar dosyalarını silin.</li>
+            </ol>
+            <p>
+              Hâlâ görünmüyorsa kartı ve okuyucuyu başka bir bilgisayarda deneyin. Orada çalışıyorsa sorun sizin
+              bilgisayarınızın kurulumundadır. Orada da çalışmıyorsa e-imzayı aldığınız sağlayıcıyı arayın. Kamu SM'nin
+              çağrı merkezi 444 5 576.
+            </p>
+            <p>
+              Beklerken bir UDF belgeyi okumanız gerekiyorsa <a href="/uyap-pdf/udf-goruntuleyici/">UDF görüntüleyici</a>
+              e-imza ve kurulum istemeden tarayıcıda açar.
+            </p>
+          </div>
+        </section>
+
         <section class="panel">
           <div class="panel-head"><h2>Kurulumdan sonra e-imza nasıl kullanılır?</h2></div>
           <div class="panel-body">
@@ -239,6 +274,7 @@
               <li><a href="/uyap-pdf/blog/e-imza-nedir/">E-imza nedir, ıslak imzanın yerini tutar mı?</a></li>
               <li><a href="/uyap-pdf/blog/e-imza-pin-bloke-kaldirma/">E-imza PIN&#x27;i bloke oldu: kilit nasıl çözülür?</a></li>
               <li><a href="/uyap-pdf/blog/uyap-java/">UYAP için Java gerekir mi, hatalar nasıl çözülür?</a></li>
+              <li><a href="/uyap-pdf/blog/uyap-editor-acilmiyor/">UYAP Doküman Editörü açılmıyor: siyah ekran ve imza sorunu</a></li>
             </ul>
             <p>Bütün yazılar <a href="/uyap-pdf/blog/">blog</a> sayfasında.</p>
           </div>
