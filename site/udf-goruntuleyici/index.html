@@ -74,6 +74,14 @@
               },
               {
                 "@type": "Question",
+                "name": "Birden fazla UDF dosyasını aynı anda açabilir miyim?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Evet. Dosyaları birlikte seçin ya da birlikte sürükleyin. İlk belge açılır, diğerlerine listedeki Göster düğmesiyle geçersiniz."
+                }
+              },
+              {
+                "@type": "Question",
                 "name": "UDF dosyasını bu sayfada düzenleyebilir miyim?",
                 "acceptedAnswer": {
                   "@type": "Answer",
@@ -180,7 +188,7 @@
             <div id="panel-state" aria-live="polite">
               <div class="form-row">
                 <span class="form-label">Belge türü <span class="req" aria-hidden="true">*</span></span>
-                <span class="form-value">UYAP belgesi (.udf), tek dosya</span>
+                <span class="form-value">UYAP belgesi (.udf), bir ya da daha fazla dosya</span>
               </div>
               <div class="form-row">
                 <span class="form-label">UDF dosyası <span class="req" aria-hidden="true">*</span></span>
@@ -191,7 +199,7 @@
                   </span>
                   <span class="dropzone-title">UDF dosyanızı buraya bırakın</span>
                   <span class="dropzone-hint">veya tıklayıp bilgisayarınızdan seçin</span>
-                  <input type="file" id="file-input" accept=".udf" aria-required="true" hidden />
+                  <input type="file" id="file-input" accept=".udf" aria-required="true" multiple hidden />
                 </label>
               </div>
             </div>
@@ -214,12 +222,59 @@
             <ul>
               <li>Dosyayı yukarıdaki alana sürükleyin ya da alana tıklayıp seçin.</li>
               <li>Belge birkaç saniye içinde sayfa sayfa gösterilir. Kaydırarak okuyun.</li>
+              <li>Birden fazla UDF seçtiyseniz dosyalar listede durur, <strong>Göster</strong> ile birinden diğerine geçin.</li>
+              <li>Metni başka bir yere yapıştıracaksanız <strong>Metni kopyala</strong> düğmesine basın.</li>
               <li>Saklamak veya yazdırmak isterseniz <strong>PDF olarak indir</strong> düğmesini kullanın.</li>
             </ul>
             <p>
               Metin, tablolar, resimler, üstbilgi, altbilgi ve sayfa numaraları gösterilir. Yazı tipleri ölçüleri aynı
               olan açık lisanslı karşılıklarıyla değiştirildiği için satır sonları editördekinden yer yer farklı
               olabilir.
+            </p>
+          </div>
+        </section>
+
+        <section id="cihazlar" class="panel">
+          <div class="panel-head"><h2>Bilgisayarda ve telefonda UDF dosyası açma</h2></div>
+          <div class="panel-body">
+            <h3>Windows ve Mac</h3>
+            <p>
+              Dosyayı masaüstünden bu sayfaya sürükleyin. UDF'ye çift tıklayınca Windows hangi programla açılacağını
+              soruyorsa bilgisayarda UYAP Doküman Editörü kurulu değildir ya da dosya türüyle eşleşmemiştir. Mac'e
+              editör kuracaksanız <a href="/uyap-pdf/blog/uyap-editor-mac/">Mac'te UYAP Editör</a> yazısına bakın.
+            </p>
+            <h3>Android ve iPhone</h3>
+            <p>
+              Size WhatsApp'tan ya da e-postayla gelen UDF'yi önce telefona kaydedin, sonra bu sayfadaki alana dokunup
+              Dosyalar uygulamasından seçin. Adımların tamamı
+              <a href="/uyap-pdf/blog/telefonda-udf-dosyasi-acma/">telefonda UDF dosyası açma</a> yazısında.
+            </p>
+          </div>
+        </section>
+
+        <section id="acilmiyor" class="panel">
+          <div class="panel-head"><h2>UDF dosyası açılmıyorsa</h2></div>
+          <div class="panel-body">
+            <ul>
+              <li>
+                <strong>"Seçilen dosya bir UDF belgesi değil" uyarısı:</strong> Dosyanın adı .udf ile bitse de içi başka
+                bir formatta olabilir. Uzantısı elle değiştirilmiş bir PDF ya da Word dosyası UDF'ye dönüşmez.
+              </li>
+              <li>
+                <strong>Dosya .zip olarak geldiyse:</strong> Önce ZIP'i açın, içinden çıkan .udf dosyalarını birlikte seçin.
+              </li>
+              <li>
+                <strong>Dosya bozuksa:</strong> İndirme yarıda kalmış olabilir. Evrakı UYAP'tan yeniden indirin ya da
+                gönderenden tekrar isteyin.
+              </li>
+              <li>
+                <strong>Editör açılmıyorsa:</strong> Belgeyi burada okuyun, programı düzeltmek için
+                <a href="/uyap-pdf/blog/uyap-editor-acilmiyor/">UYAP Editör açılmıyor</a> yazısındaki adımları izleyin.
+              </li>
+            </ul>
+            <p>
+              Evrakı UYAP'ın kendi ekranında açamıyorsanız sorun dosyada olmayabilir. Onun için
+              <a href="/uyap-pdf/blog/uyap-evrak-acilmiyor/">UYAP evrak açılmıyor</a> yazısına bakın.
             </p>
           </div>
         </section>
@@ -237,6 +292,10 @@
               E-imzalı bir UDF de burada açılır, ama imzanın geçerliliği doğrulanmaz ve indirilen PDF imzayı taşımaz.
               UYAP işlemleri için asıl UDF dosyasını saklayın.
             </p>
+            <p>
+              Belgeyi Word'de düzenlemek isterseniz <a href="/uyap-pdf/udf-word-cevirme/">UDF Word çevirme</a> sayfası
+              .docx dosyası hazırlar. Çok sayıda UDF'yi PDF yapacaksanız çevirme sayfası hepsini birlikte alır.
+            </p>
             <p class="guide-cta"><a class="btn-primary" href="/uyap-pdf/udf-pdf-cevirme/">UDF'yi PDF'ye çevir</a></p>
           </div>
         </section>
@@ -248,6 +307,12 @@
             <div class="answer">
               UDF dosyasını bu sayfadaki alana bırakın. Belgenin sayfaları tarayıcınızda gösterilir. Bilgisayarınıza
               program kurmanız gerekmez.
+            </div>
+          </details>
+          <details>
+            <summary><h3>Birden fazla UDF dosyasını aynı anda açabilir miyim?</h3><span class="chev" aria-hidden="true">+</span></summary>
+            <div class="answer">
+              Evet. Dosyaları birlikte seçin ya da birlikte sürükleyin. İlk belge açılır, diğerlerine listedeki Göster düğmesiyle geçersiniz.
             </div>
           </details>
           <details>

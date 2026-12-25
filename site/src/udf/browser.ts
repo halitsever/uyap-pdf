@@ -6,6 +6,8 @@ import type { Block, ImageData, UdfDocument } from "./model.js";
 import { readUdf } from "./parse.js";
 import { renderPdf, type PdfMake } from "./render-pdf.js";
 
+export { plainText } from "./plain-text.js";
+
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 
 const FONT_URLS = import.meta.glob<string>("./fonts/*.woff", { query: "?url", import: "default", eager: true });
