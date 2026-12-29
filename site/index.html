@@ -182,6 +182,7 @@
         <div class="sidemenu-title">İŞLEM MENÜSÜ</div>
         <nav>
           <a class="active" href="#panel">PDF'i UDF'ye çevir<span class="chev">›</span></a>
+          <a href="#udf-pdf-word">UDF'yi PDF ya da Word yap<span class="chev">›</span></a>
           <a href="#adimlar">İşlem adımları<span class="chev">›</span></a>
           <a href="#secenekler">Görüntü mü, metin mi?<span class="chev">›</span></a>
           <a href="#taranmis">Taranmış PDF<span class="chev">›</span></a>
@@ -213,13 +214,13 @@
             </p>
             <div class="notice">
               <span class="notice-dot" aria-hidden="true">i</span>
-              <span>Dönüşüm cihazınızda yapılır. Seçtiğiniz PDF'ler sunucuya gönderilmez.</span>
+              <span>Dönüşüm cihazınızda yapılır. Seçtiğiniz dosyalar sunucuya gönderilmez.</span>
             </div>
 
             <div id="panel-state" aria-live="polite">
               <div class="form-row">
                 <span class="form-label">Belge türü <span class="req" aria-hidden="true">*</span></span>
-                <span class="form-value">PDF (.pdf), bir ya da daha fazla dosya</span>
+                <span class="form-value">PDF, bir ya da daha fazla dosya. UDF, Word (.docx) ve JPG de seçebilirsiniz</span>
               </div>
               <div class="form-row">
                 <span class="form-label">Evrak dosyası <span class="req" aria-hidden="true">*</span></span>
@@ -230,7 +231,7 @@
                   </span>
                   <span class="dropzone-title">PDF dosyalarınızı buraya bırakın</span>
                   <span class="dropzone-hint">veya tıklayıp bilgisayarınızdan seçin</span>
-                  <input type="file" id="file-input" accept="application/pdf,.pdf" aria-required="true" multiple hidden />
+                  <input type="file" id="file-input" accept=".pdf,.docx,.udf,image/*" aria-required="true" multiple hidden />
                 </label>
               </div>
             </div>
@@ -239,6 +240,34 @@
                 Bu araç tarayıcınızda çalışır ve JavaScript gerektirir. Lütfen JavaScript'i etkinleştirin.
               </p>
             </noscript>
+          </div>
+        </section>
+
+        <section id="udf-pdf-word" class="panel">
+          <div class="panel-head"><h2>UDF'yi PDF'ye ya da Word'e çevirme</h2></div>
+          <div class="panel-body">
+            <p>
+              Elinizdeki dosya UDF ise onu da yukarıdaki alana bırakın, sonra PDF ya da Word seçin. Word belgesi ve
+              fotoğraf bırakırsanız UDF'ye çevrilir. Her dönüşümün ayrıntısı kendi sayfasında:
+            </p>
+            <div class="tool-table-wrap">
+              <table class="tool-table">
+                <thead>
+                  <tr><th scope="col">Dönüşüm</th><th scope="col">Ne işe yarar?</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row"><a href="/uyap-pdf/udf-pdf-cevirme/">UDF PDF çevirme</a></th><td>UYAP'tan inen evrakı yazdırmak ya da başkasına göndermek için</td></tr>
+                  <tr><th scope="row"><a href="/uyap-pdf/udf-word-cevirme/">UDF Word çevirme</a></th><td>Evrakın metnini Word'de düzenlemek için</td></tr>
+                  <tr><th scope="row"><a href="/uyap-pdf/word-udf-cevirme/">Word UDF çevirme</a></th><td>Word'de yazdığınız dilekçeyi UYAP'a yüklemek için</td></tr>
+                  <tr><th scope="row"><a href="/uyap-pdf/blog/jpg-udf-cevirme/">JPG UDF çevirme</a></th><td>Telefonla çektiğiniz belgeyi UDF yapmak için</td></tr>
+                  <tr><th scope="row"><a href="/uyap-pdf/udf-goruntuleyici/">UDF görüntüleyici</a></th><td>Dosyayı çevirmeden okumak için</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              UDF e-imzalıysa imza yeni dosyaya taşınmaz. Resmî işlemler için asıl UDF dosyasını saklayın.
+              Karışık dosyalarınız varsa <a href="/uyap-pdf/udf-donusturucu/">UDF dönüştürücü</a> hepsini birlikte çevirir.
+            </p>
           </div>
         </section>
 

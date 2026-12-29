@@ -5,10 +5,11 @@ const STRINGS = {
   tr: {
     stepLabel: (n: number) => `Adım ${n} / 3`,
     docType: "Belge türü",
-    docTypeValue: "PDF (.pdf), bir ya da daha fazla dosya",
+    docTypeValue: "PDF, bir ya da daha fazla dosya. UDF, Word (.docx) ve JPG de seçebilirsiniz",
     docFile: "Evrak dosyası",
     dropTitle: "PDF dosyalarınızı buraya bırakın",
     dropHint: "veya tıklayıp bilgisayarınızdan seçin",
+    accept: ".pdf,.docx,.udf,image/*",
     file: (n: number) => `Dosya ${n}`,
     remove: "Çıkar",
     removeLabel: (name: string) => `${name} dosyasını çıkar`,
@@ -51,6 +52,7 @@ const STRINGS = {
     docFile: "Document file",
     dropTitle: "Drop your PDF files here",
     dropHint: "or click to choose from your computer",
+    accept: "application/pdf,.pdf",
     file: (n: number) => `File ${n}`,
     remove: "Remove",
     removeLabel: (name: string) => `Remove ${name}`,
@@ -149,7 +151,7 @@ function renderIdle(): void {
         </span>
         <span class="dropzone-title">${t.dropTitle}</span>
         <span class="dropzone-hint">${t.dropHint}</span>
-        <input type="file" id="file-input" accept="application/pdf,.pdf" aria-required="true" multiple hidden />
+        <input type="file" id="file-input" accept="${t.accept}" aria-required="true" multiple hidden />
       </label>
     </div>`;
   wireInput();
@@ -274,6 +276,10 @@ function accept(list: FileList | null | undefined): void {
   const picked = [...(list ?? [])];
   if (!picked.length) return;
   const pdfs = picked.filter((file) => file.type === "application/pdf" || /\.pdf$/i.test(file.name));
+  if (lang === "tr" && !files.length && pdfs.length < picked.length) {
+    void import("./hub.js").then(({ openHub }) => openHub(picked, renderIdle));
+    return;
+  }
   if (!pdfs.length) {
     renderError(t.notPdf);
     return;
