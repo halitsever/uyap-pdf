@@ -1,7 +1,5 @@
 <p align="center" class="logo-section">
-<img src="https://i.ibb.co/NrPh9xP/image.png" height="80" width="80" alt="uyap-udf logo"/>
-</br>
-<img src="https://halitsever-api.vercel.app/api/repo-title?title=uyap-udf">
+<img src="assets/readme-banner.webp" width="100%" alt="UYAP PDF: ücretsiz UDF PDF çevirme aracı"/>
 
 <p align="center">
 Convert PDF to UYAP UDF files in the browser or with Node.js: a free online PDF to UDF converter and a TypeScript library for UYAP documents.<br>
